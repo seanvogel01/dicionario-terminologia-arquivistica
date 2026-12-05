@@ -276,7 +276,7 @@ iPhone: abra `ios/Terminologia.xcodeproj` no Xcode (em um Mac) e escolha *Produc
 - O identificador `io.github.seanvogelcloud.terminologia` pode ser trocado antes da primeira publicação (por exemplo, por um do domínio da instituição). Depois de publicado, não muda mais.
 - A versão dos apps acompanha a do `fonte/atualizacoes.json`. A cada versão nova, mude `versionName` e aumente `versionCode` (Android, em `app/build.gradle.kts`) e mude *Version* e aumente *Build* (iPhone, no Xcode; no arquivo do projeto são `MARKETING_VERSION` e `CURRENT_PROJECT_VERSION`).
 
-Os ícones dos dois apps são gerados pelo mesmo `python3 fonte/make_icons.py icons`.
+Os ícones dos dois apps são gerados pelo mesmo `python3 fonte/make_icons.py icons`. O ícone é o monograma DTA (Dicionário de Terminologia Arquivística), em branco e ouro sobre azul-marinho; as letras são da fonte Lora, e os contornos estão guardados no próprio script. O nome mostrado ao salvar o app está em `fonte/build_site.py` (site), em `android/app/src/main/res/values/strings.xml` e, no iPhone, em *Display Name* do projeto.
 
 ## Exportar a árvore
 

@@ -1,6 +1,6 @@
 {
-  "name": "Terminologia Arquivística Conarq",
-  "short_name": "Terminologia",
+  "name": "Dicionário de Terminologia Arquivística",
+  "short_name": "Dicionário de Terminologia Arquivística",
   "description": "Aplicativo da Câmara Técnica de Terminologia Arquivística: árvore de domínio, dicionário em construção e diagnóstico da terminologia nas resoluções do Conarq.",
   "lang": "pt-BR",
   "start_url": "./",

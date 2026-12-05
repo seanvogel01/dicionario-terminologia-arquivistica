@@ -1,4 +1,4 @@
-const CACHE='conarq-58eae1e93d';
+const CACHE='conarq-99d530c416';
 const PRE=['./','index.html','data/ocorrencias.json','manifest.webmanifest',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png','icons/favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()));});

@@ -29,7 +29,8 @@ page = """<!doctype html>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Terminologia">
+<meta name="apple-mobile-web-app-title" content="Dicionário de Terminologia Arquivística">
+<meta name="application-name" content="Dicionário de Terminologia Arquivística">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -47,7 +48,7 @@ if(!window.NATIVO && 'serviceWorker' in navigator && (location.protocol==='https
 open(os.path.join(SITE, 'index.html'), 'w', encoding='utf-8').write(page)
 
 manifest = {
-  "name": "Terminologia Arquivística Conarq", "short_name": "Terminologia",
+  "name": "Dicionário de Terminologia Arquivística", "short_name": "Dicionário de Terminologia Arquivística",
   "description": "Aplicativo da Câmara Técnica de Terminologia Arquivística: árvore de domínio, dicionário em construção e diagnóstico da terminologia nas resoluções do Conarq.",
   "lang": "pt-BR", "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#0a1b4d", "theme_color": "#0a1b4d",

@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Terminologia Arquivística Conarq</title>
+<title>Dicionário de Terminologia Arquivística</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: aplicativo em azul-marinho com arcos de círculo — o marinho é comum ao Arquivo Nacional e ao Conarq;
@@ -541,8 +541,7 @@ var I={
 };
 function ico(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>';}
 var MARK='<svg class="brandmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="17" fill="var(--hi)"/>'+
-  '<path d="M7.5 11.2a1.8 1.8 0 011.8-1.8h4.6l2.1 2.2h8.7a1.8 1.8 0 011.8 1.8v9.4a1.8 1.8 0 01-1.8 1.8H9.3a1.8 1.8 0 01-1.8-1.8z" fill="var(--brand)"/>'+
-  '<rect x="11" y="15.4" width="12" height="2.2" rx="1.1" fill="var(--hi)"/><rect x="11" y="19.4" width="7.5" height="2.2" rx="1.1" fill="var(--hi)"/></svg>';
+  '<text x="17" y="21.4" text-anchor="middle" font-family="Lora,Georgia,serif" font-weight="700" font-size="12.5" letter-spacing="-.3" fill="var(--brand)">DTA</text></svg>';
 
 /* ---------- estado ---------- */
 var TABS=[['inicio','Início'],['arvore','Árvore'],['dicionario','Dicionário'],['termos','Termos'],['resolucoes','Resoluções']];
@@ -1265,7 +1264,7 @@ function render(){
   var m=document.getElementById('main'), tinhaFab=!!m.querySelector('.fab');
   m.innerHTML=hero+'<div class="wrap" id="wrap">'+viewHtml()+'</div>'+fab;
   if(tinhaFab){ var fb=m.querySelector('.fab'); if(fb) fb.style.animation='none'; }
-  document.getElementById('tabbar').innerHTML='<div class="side-brand">'+MARK+'<span>Terminologia<br>arquivística</span></div>'+TABS.map(function(t){
+  document.getElementById('tabbar').innerHTML='<div class="side-brand">'+MARK+'<span>Dicionário de<br>Terminologia Arquivística</span></div>'+TABS.map(function(t){
     return '<button data-tab="'+t[0]+'"'+(st.view===t[0]?' aria-current="page"':'')+'><span class="pill">'+ico(t[0])+'</span><span class="lb">'+t[1]+'</span></button>';
   }).join('');
 }

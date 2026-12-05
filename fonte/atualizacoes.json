@@ -1,6 +1,16 @@
 [
   {
     "data": "2026-12-05",
+    "versao": "0.6.6",
+    "titulo": "Novo nome ao salvar e novo ícone",
+    "itens": [
+      "Ao salvar o app na tela do celular, o nome sugerido passa a ser Dicionário de Terminologia Arquivística.",
+      "Novo ícone: as letras DTA, em branco e ouro sobre azul-marinho."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-05",
     "versao": "0.6.5",
     "titulo": "Formas arredondadas",
     "itens": [
