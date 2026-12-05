@@ -1,6 +1,18 @@
 [
   {
     "data": "2026-12-05",
+    "versao": "0.6.8",
+    "titulo": "Gerenciamento eletrônico de documentos no ramo 5 e diagnóstico concluído",
+    "itens": [
+      "Gerenciamento eletrônico de documentos passou do ramo 3 (processos) ao ramo 5 (instrumentos e métodos), como instrumento, porque é definido como conjunto de tecnologias. Com isso, os códigos 3.4 e 3.5 e os de 5.4 a 5.17 foram renumerados.",
+      "Os pontos que a reconferência do diagnóstico havia deixado em aberto foram decididos pelos critérios do documento de Requisitos e Metodologia: nove termos mudaram de ramo, e as acepções diferentes de um mesmo termo passaram a ter, cada uma, o ramo do conceito que definem.",
+      "Evidência mantém o conceito do verbete (ramo 6, anel nuclear), e a definição da Resolução nº 51 passa a ser cotejada com ele.",
+      "Corrigidos os textos dos verbetes gestão da informação e sistema informatizado."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-05",
     "versao": "0.6.7",
     "titulo": "Diagnóstico reconferido pelo documento de Requisitos e Metodologia",
     "itens": [
