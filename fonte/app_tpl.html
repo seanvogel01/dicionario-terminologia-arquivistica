@@ -2,9 +2,10 @@
 <title>Terminologia Arquivística Conarq</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: aplicativo em azul-marinho com formas diagonais — o marinho é comum ao Arquivo Nacional e ao Conarq;
+/* Layout: aplicativo em azul-marinho com arcos de círculo — o marinho é comum ao Arquivo Nacional e ao Conarq;
    azul vivo e ouro vêm do Conarq, verde-limão e vinho do Arquivo Nacional. Cartões soltos sobre fundo claro,
-   blocos de cor no início, navegação inferior e botão flutuante de sugestão. */
+   blocos de cor no início, navegação inferior e botão flutuante de sugestão. Nada é quadrado: as formas são
+   arredondadas ou circulares (regras no fim deste bloco). */
 :root{
   --bg:#f6f3ec; --surface:#ffffff; --surface-2:#f4f0e7; --ink:#0c1736; --ink-2:#36415f; --muted:#5d6885;
   --line:#e7e1d4; --line-2:#cfc7b5;
@@ -420,6 +421,25 @@ a.tcard{text-decoration:none;color:inherit}
 .atree .arow.filho .anome{font-weight:500}
 .atree button.arow:active{transform:scale(.985)}
 .atree .asep{font-size:13px;color:var(--muted);padding:8px 10px 2px calc(10px + var(--lv,0)*20px)}
+
+/* ---------- formas arredondadas: nada quadrado ----------
+   Números dos ramos, ícones, pontos das etiquetas e botões de letra são círculos; as formas decorativas são arcos de círculo. */
+.rnum,.fhead .rnum,.xcard .xi,.az button,.rno{border-radius:50%}
+.rno{width:62px}
+.tag i,.dot,.legend i{border-radius:50%}
+mark{border-radius:6px}
+.xcard::after{border-radius:50%;transform:none;right:-40px;top:-46px;width:132px;height:132px}
+.tcard::before{width:46px;height:46px;right:-15px;top:-15px;border-radius:50%;background:var(--rc,var(--rX))}
+.hero::before{background:
+    radial-gradient(circle at 100% 100%,var(--wine) 0 64px,transparent 65px),
+    radial-gradient(circle at 100% 100%,var(--hi) 0 112px,transparent 113px),
+    radial-gradient(circle at 100% 100%,var(--brand-2) 0 184px,transparent 185px)}
+.dhead::before{background:
+    radial-gradient(circle at 100% 0,var(--hi) 0 44px,transparent 45px),
+    radial-gradient(circle at 100% 0,var(--rc,var(--brand-2)) 0 96px,transparent 97px)}
+.contrib::before{background:
+    radial-gradient(circle at 100% 100%,var(--lime) 0 38px,transparent 39px),
+    radial-gradient(circle at 100% 100%,var(--brand-2) 0 88px,transparent 89px)}
 </style>
 <header class="topbar" id="topbar"></header>
 <main id="main"></main>
@@ -520,7 +540,7 @@ var I={
  pena:'<path d="M4 20l4.5-1 10-10a2.1 2.1 0 00-3-3l-10 10z"/><path d="M14 7l3 3"/>'
 };
 function ico(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>';}
-var MARK='<svg class="brandmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--hi)"/>'+
+var MARK='<svg class="brandmark" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="17" fill="var(--hi)"/>'+
   '<path d="M7.5 11.2a1.8 1.8 0 011.8-1.8h4.6l2.1 2.2h8.7a1.8 1.8 0 011.8 1.8v9.4a1.8 1.8 0 01-1.8 1.8H9.3a1.8 1.8 0 01-1.8-1.8z" fill="var(--brand)"/>'+
   '<rect x="11" y="15.4" width="12" height="2.2" rx="1.1" fill="var(--hi)"/><rect x="11" y="19.4" width="7.5" height="2.2" rx="1.1" fill="var(--hi)"/></svg>';
 

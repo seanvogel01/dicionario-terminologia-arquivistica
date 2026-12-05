@@ -191,7 +191,7 @@ Um só arquivo, com três partes: o CSS, a estrutura mínima da página (barra s
 
 ### Aparência
 
-- As cores são variáveis CSS definidas em `:root`, com um segundo conjunto para o tema escuro (seguindo a preferência do aparelho). A paleta parte das cores usadas hoje nos sites do Arquivo Nacional e do Conarq: azul-marinho (`--brand`), comum aos dois; azul vivo (`--brand-2`) e ouro (`--hi`), do Conarq; verde-limão (`--lime`) e vinho (`--wine`), do Arquivo Nacional. As formas diagonais da abertura e dos cabeçalhos também vêm dessas peças. O app não usa os logotipos das instituições.
+- As cores são variáveis CSS definidas em `:root`, com um segundo conjunto para o tema escuro (seguindo a preferência do aparelho). A paleta parte das cores usadas hoje nos sites do Arquivo Nacional e do Conarq: azul-marinho (`--brand`), comum aos dois; azul vivo (`--brand-2`) e ouro (`--hi`), do Conarq; verde-limão (`--lime`) e vinho (`--wine`), do Arquivo Nacional. Nada é quadrado: os números dos ramos, os ícones, os pontos das etiquetas e os botões de letra são círculos, e as formas decorativas da abertura, das fichas e dos verbetes são arcos de círculo (regras no fim do bloco de estilos, em "formas arredondadas"). O app não usa os logotipos das instituições.
 - `--r1` a `--r8` são as cores dos oito ramos; `--s-nuc` e `--s-afi`, as dos anéis nuclear e afim nos gráficos.
 - Duas famílias de letra: Lora, com serifa (títulos, termos, definições e números), e Nunito Sans (interface).
 - As telas entram com uma animação curta ao navegar, e os botões respondem ao toque. Quem pede menos movimento nas configurações do aparelho não vê as animações.

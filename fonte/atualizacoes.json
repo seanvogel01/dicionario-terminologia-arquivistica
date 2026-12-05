@@ -1,6 +1,16 @@
 [
   {
     "data": "2026-12-05",
+    "versao": "0.6.5",
+    "titulo": "Formas arredondadas",
+    "itens": [
+      "Os números dos ramos, os ícones, os pontos das etiquetas e os botões de letra passam a ser círculos.",
+      "As formas decorativas do início, das fichas e dos verbetes deixam de ser diagonais e passam a ser arcos de círculo."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-05",
     "versao": "0.6.4",
     "titulo": "Classificação pelo ramo e nova apresentação",
     "itens": [

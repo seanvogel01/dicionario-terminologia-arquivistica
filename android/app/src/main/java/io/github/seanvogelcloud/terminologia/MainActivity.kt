@@ -99,6 +99,6 @@ class MainActivity : ComponentActivity() {
     private companion object {
         const val ENDERECO_INTERNO = WebViewAssetLoader.DEFAULT_DOMAIN
         const val INICIO = "https://$ENDERECO_INTERNO/assets/www/index.html"
-        const val MARCA_DO_APP = "DTA-App/0.6.4"
+        const val MARCA_DO_APP = "DTA-App/0.6.5"
     }
 }
