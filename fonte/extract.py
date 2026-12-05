@@ -130,6 +130,9 @@ for row in dg.iter_rows(min_row=2, values_only=True):
     diag.append(d)
 out['diagnostico'] = diag
 
+# a partir da versão 0.4, o diagnóstico traz os códigos na numeração atual da árvore ("Código na árvore 0.4")
+out['diagnostico_atual'] = bool(re.search(r'\d', s(dg.cell(1, 11).value)))
+
 dx = wb2['Dicionário x Conarq']
 cruz = []
 for row in dx.iter_rows(min_row=2, values_only=True):

@@ -72,23 +72,7 @@
     "retirar": []
   },
   "diagnostico": {
-    "_leia": "Anel, ramo e encaminhamento validados que fogem ao que a planilha de diagnóstico traz ou à regra geral (termo que é verbete com posição na árvore: \"Harmonizar\" se as resoluções trazem definições distintas, \"Cotejar com a norma\" nos demais casos, \"Anel afim\" para o anel afim). A chave é o termo como está no diagnóstico; cada item pode ter \"anel\" (nuclear ou afim), \"ramo\" (número) e \"encaminhamento\".",
-    "preservação": {
-      "anel": "nuclear",
-      "ramo": 4,
-      "encaminhamento": "Harmonizar"
-    },
-    "restauração": {
-      "anel": "nuclear",
-      "ramo": 4,
-      "encaminhamento": "Harmonizar"
-    },
-    "conservação": {
-      "ramo": 4
-    },
-    "preservação digital": {
-      "ramo": 4
-    }
+    "_leia": "Anel, ramo e encaminhamento validados que ainda não estão na planilha de diagnóstico (a planilha na versão 0.4 já incorporou todos os anteriores). A chave é o termo como está no diagnóstico; cada item pode ter \"anel\" (nuclear ou afim), \"ramo\" (número) e \"encaminhamento\". Regra geral do encaminhamento: termo que é verbete, \"Harmonizar\" se as resoluções trazem definições distintas e \"Cotejar com a norma\" nos demais casos; \"Anel afim\" para o anel afim."
   },
   "verbetes_novos": []
 }

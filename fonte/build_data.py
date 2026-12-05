@@ -130,14 +130,12 @@ _VERB = {nz(v[0]): v for v in verbetes}
 # Parte da árvore da planilha, aplica as trocas de nome e as inclusões validadas e refaz os códigos:
 # os irmãos ficam em ordem alfabética (os sub-ramos do ramo 6 mantêm a ordem da planilha).
 # 'planilha' é o código que está na planilha de seleção; 'antigo' é o código que a planilha de diagnóstico usa
-# para o mesmo termo (numeração da árvore 0.2). Nas planilhas anteriores os dois eram o mesmo.
+# para o mesmo termo. As duas planilhas têm de estar na mesma numeração da árvore.
+DIAG_ATUAL = bool(d.get('diagnostico_atual'))   # diagnóstico na versão 0.4 ou posterior (códigos na numeração atual)
+if LIMPA and not DIAG_ATUAL:
+    raise SystemExit('A planilha de seleção está na versão 0.4, mas a de diagnóstico ainda traz os códigos da árvore antiga.\n'
+                     'Use a planilha de diagnóstico na versão 0.4 ou posterior (coluna "Código na árvore 0.4").')
 nos = [{'planilha': a['codigo'], 'antigo': a['codigo'], 'termo': clean(a['termo']), 'classe': clean(a['classificacao']), 'relacao': clean(a.get('relacao', ''))} for a in d['arvore']]
-_DIAG = {}
-if LIMPA:
-    _DIAG = {k: v for k, v in json.load(open(D + 'codigos_do_diagnostico.json', encoding='utf-8')).items() if not k.startswith('_')}
-    _ant = {nz(nome): cod for cod, nome in _DIAG.items() if nome}
-    for n in nos: n['antigo'] = _ant.pop(nz(n['termo']), '')
-    for nome in _ant: avisos.append('codigos_do_diagnostico.json: não achei na árvore o termo "%s"' % nome)
 _por_cod = {n['planilha']: n for n in nos}
 for n in nos:
     n['pai'] = _por_cod.get(n['planilha'].rsplit('.', 1)[0]) if '.' in n['planilha'] else None
@@ -185,8 +183,6 @@ MAPA = {n['antigo']: n['cod'] for n in ordenados if n['antigo']}
 for r in AJ['arvore'].get('retirar', []):
     for a in d['arvore']:
         if nz(a['termo']) == nz(r): MAPA[a['codigo']] = ''
-for cod, nome in _DIAG.items():
-    if not nome: MAPA[cod] = ''                    # termo que saiu da árvore
 arvore = [[n['cod'], n['termo'], n['cod'].split('.')[0] if '.' in n['cod'] else n['cod'], n['classe'], n.get('relacao', '')] for n in ordenados]
 _NO = {nz(n['termo']): n['cod'] for n in ordenados}
 
@@ -282,12 +278,16 @@ for t in termos:
 
 # ---- cruzamento dicionário x conarq
 # (um registro por nó da árvore; os nós novos são preenchidos com os dados do termo correspondente)
-_cz = {c['codigo']: c for c in d['cruzamento']}
+# No diagnóstico 0.4 a aba traz uma linha por verbete (as remissivas com o código do termo a que remetem):
+# a ligação é pelo nome. Nas versões anteriores era uma linha por nó, ligada pelo código.
+_cz = {nz(c['termo']): c for c in d['cruzamento']} if DIAG_ATUAL else {c['codigo']: c for c in d['cruzamento']}
 _TERM = {nz(t[0]): t for t in termos}
 cruz = []
 for n in ordenados:
-    c = _cz.get(n['antigo'])
-    if c:
+    c = _cz.get(nz(n['termo']) if DIAG_ATUAL else n['antigo'])
+    if DIAG_ATUAL and nz(n['termo']) not in _VERB:
+        cruz.append([n['cod'], n['termo'], 'Agrupamento' if '.' in n['cod'] else 'Ramo', 'Não', 0, '', ''])
+    elif c:
         cruz.append([n['cod'], n['termo'], c['situacao'], c['definido'], c['ocorrencias'], c['resolucoes'], c['convergencia']])
     else:
         t = _TERM.get(nz(n['termo'])) or next((_TERM[a] for a, k in _ALIAS.items() if k == nz(n['termo']) and a in _TERM), None)
@@ -297,31 +297,33 @@ for n in ordenados:
 
 # ---- indicadores e séries dos gráficos (recalculados dos dados)
 S = d['sintese_raw']
-def tabela(i0, i1):
+_SL = [[c for c in r if c] for r in S]                      # só as células preenchidas de cada linha da aba Síntese
+def _apos(rotulo, n=0):
+    """Linhas de dados logo depois da linha de cabeçalho de uma tabela (a n-ésima cujo primeiro texto começa por 'rotulo').
+    As tabelas são achadas pelo cabeçalho, e não pela posição, para a aba poder ganhar ou perder linhas."""
+    idx = [i for i, c in enumerate(_SL) if len(c) >= 2 and c[0].startswith(rotulo)]
     out = []
-    for r in S[i0:i1]:
-        cells = [c for c in r if c]
-        if len(cells) >= 2: out.append([cells[0], int(float(cells[-1]))])
+    for c in _SL[idx[n] + 1:]:
+        if len(c) < 2: break
+        out.append(c)
     return out
+def tabela(rotulo, n=0):
+    return [[c[0], int(float(c[-1]))] for c in _apos(rotulo, n)]
 
 kpis = [
     ['Resoluções examinadas', 60], ['Com terminologia', 31], ['Ocorrências compiladas', 2085],
     ['Termos distintos', 1491], ['Anel nuclear', 747], ['Verbetes a harmonizar', 74],
     ['Candidatos prioritários', 101],
 ]
-por_ramo = []
-for r in S[7:15]:
-    c = [x for x in r if x]
-    por_ramo.append([ramo_n(c[0]), int(c[1]), int(c[2]), int(c[3])])
+por_ramo = [[ramo_n(c[0]), int(float(c[1])), int(float(c[2])), int(float(c[3]))] for c in _apos('Ramo da árvore')]
 graficos = {
     'ramo_anel': por_ramo,
-    'encaminhamento': tabela(18, 23),
-    'convergencia': tabela(26, 30),
-    'tipo': tabela(32, 37),
-    'formais': tabela(39, 44),
-    'por_res': [[c[0].replace('Res. nº ',''), int(float(c[1]))] for c in
-                ([x for x in r if x] for r in S[46:76]) if len(c) >= 2 and c[0].startswith('Res')],
-    'notaRes': S[76][1] if len(S[76]) > 1 and S[76][1] else [x for x in S[76] if x][0],
+    'encaminhamento': tabela('Encaminhamento'),
+    'convergencia': tabela('Situação'),
+    'tipo': tabela('Tipo de ocorrência'),
+    'formais': tabela('Indicador'),
+    'por_res': [[c[0].replace('Res. nº ',''), int(float(c[1]))] for c in _apos('Resolução') if c[0].startswith('Res')],
+    'notaRes': next(c[0] for c in _SL if c and 'omitida do gráfico' in c[0]),
 }
 
 # os números que dependem do anel, do ramo e do encaminhamento são contados dos dados, já com os ajustes

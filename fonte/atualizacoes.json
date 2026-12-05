@@ -1,6 +1,17 @@
 [
   {
     "data": "2026-12-05",
+    "versao": "0.6.7",
+    "titulo": "Diagnóstico reconferido pelo documento de Requisitos e Metodologia",
+    "itens": [
+      "O diagnóstico das resoluções foi reconferido pelos critérios do documento de Requisitos e Metodologia: 21 termos mudaram de ramo, pelo teste que separa processo de função e para ficarem no mesmo ramo do verbete correspondente.",
+      "Classificação decimal deixou de constar como verbete e passou a candidato a avaliar; a forma arquivo, das resoluções, passou a ligar-se a fundo arquivístico.",
+      "Nove formas usadas nas resoluções passaram a apontar para o verbete correspondente (por exemplo, metadados e documento nato digital)."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-05",
     "versao": "0.6.6",
     "titulo": "Novo nome ao salvar e novo ícone",
     "itens": [

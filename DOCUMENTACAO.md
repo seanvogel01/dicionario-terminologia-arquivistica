@@ -26,7 +26,6 @@ As planilhas são a fonte oficial do dicionário. Tudo o que está em `index.htm
 | `fonte/app_tpl.html` | modelo do app: toda a aparência (CSS) e todo o comportamento (JavaScript) | **sim** |
 | `fonte/atualizacoes.json` | histórico de atualizações mostrado no app | **sim** |
 | `fonte/notas_de_escopo.json` | notas de escopo, só para planilhas no formato anterior | **sim** |
-| `fonte/codigos_do_diagnostico.json` | liga os códigos que o diagnóstico usa (árvore 0.2) ao nome atual de cada termo | **sim** |
 | `fonte/equivalencias.json` | outras formas do nome dos verbetes, usadas nas resoluções | **sim** |
 | `fonte/ajustes.json` | ajustes validados que ainda não estão na planilha: definições, árvore e encaminhamentos | **sim** |
 | `fonte/extract.py` | lê as duas planilhas e grava `fonte/dados.json` | sim |
@@ -124,7 +123,7 @@ A planilha de seleção na versão 0.4 já traz a árvore **0.4** e todos os aju
 
 **Classificação e relação.** Cada termo tem uma só classificação, a do ramo em que está (agente, coisa, processo, operação, instrumento ou método, propriedade); a remissiva tem a do termo para o qual remete. O `build_data.py` avisa quando a planilha traz outro valor. Tipo e parte não são classificação: a aba da árvore tem a coluna *Relação com o termo superior* (genérica ou partitiva), que o app mostra na árvore ("tipo", "parte") e na ficha ("tipo de …", "parte de …").
 
-**Códigos do diagnóstico.** A planilha de diagnóstico das resoluções foi feita com a árvore 0.2 e guarda os códigos daquela numeração. `fonte/codigos_do_diagnostico.json` liga cada um desses códigos ao nome atual do termo, para que o diagnóstico continue apontando para o nó certo. Se um termo mudar de nome na planilha de seleção, mude o nome nesse arquivo também; o `build_data.py` avisa quando não acha um nome.
+**Planilha de diagnóstico.** A partir da versão 0.4, a planilha de diagnóstico traz os códigos na numeração atual da árvore (coluna *Código na árvore 0.4*), segue os critérios do documento de Requisitos e Metodologia (aba *Critérios*) e tem a aba *Dicionário x Conarq* com uma linha por verbete. O `build_data.py` para se a planilha de seleção estiver na versão 0.4 e a de diagnóstico ainda trouxer a numeração antiga. As tabelas da aba *Síntese* são achadas pelo cabeçalho, e não pela posição.
 
 **Todo verbete tem de estar na árvore.** Cada verbete precisa ser um nó da árvore ou uma remissiva ligada a um nó. Se a planilha trouxer um verbete sem posição, o `build_data.py` para, lista os que faltam e não grava nada. Para resolver, inclua o termo na aba da árvore ou registre-o em `arvore.incluir` ou `arvore.remissivas`.
 

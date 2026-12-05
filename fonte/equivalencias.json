@@ -6,8 +6,16 @@
   "Documentação em multimídia": ["Documentação em multimeios"],
   "Fundo Arquivístico": ["Fundo"],
   "Identificação arquivística": ["Identificação"],
-  "Repositório arquivístico digital confiável": ["Repositório digital arquivístico confiável (RDC-Arq)"],
+  "Repositório arquivístico digital confiável": ["Repositório digital arquivístico confiável (RDC-Arq)", "Repositório arquivístico digital confiável (RDC-Arq)"],
   "Princípio de respeito aos fundos": ["Princípio do respeito aos fundos"],
   "Documentação textual": ["Documento textual"],
-  "Documentação cartográfica": ["Documento cartográfico"]
+  "Documentação cartográfica": ["Documento cartográfico"],
+  "Documento nato-digital": ["Documento nato digital"],
+  "Metadado": ["Metadados"],
+  "Pacote de Informação (OAIS)": ["Pacote de informação"],
+  "Sistema Informatizado de Gestão Arquivística de Documentos": ["Sistema informatizado de gestão arquivística de documentos (SIGAD)"],
+  "Sistema Gerenciador de Banco de Dados": ["Sistema gerenciador de banco de dados (SGBD)"],
+  "Arquivamento (Decisão)": ["Arquivamento"],
+  "Arquivo (Fundo)": ["Arquivo"],
+  "Processo (unidade documental)": ["Processo"]
 }
