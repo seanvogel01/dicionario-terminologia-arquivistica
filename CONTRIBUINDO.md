@@ -4,9 +4,7 @@ O Dicionário de Terminologia Arquivística é mantido pela **Câmara Técnica d
 
 ## Como sugerir
 
-**Pelo aplicativo (recomendado).** Abra https://seanvogel01.github.io/dicionario-terminologia-arquivistica/#sugerir, preencha a ficha de sugestão e toque em *Enviar sugestão*. A ficha confere a redação da definição enquanto você escreve. Não é preciso ter conta em nenhum serviço. A sugestão recebe um número e aparece na lista pública de sugestões recebidas.
-
-Na lista pública aparecem o termo, o texto da sugestão, a situação e a decisão da Câmara Técnica. O nome e a instituição só aparecem se você autorizar na ficha. O e-mail é opcional e nunca é publicado: serve só para a Câmara Técnica responder.
+**Pelo aplicativo (recomendado).** Abra https://seanvogel01.github.io/dicionario-terminologia-arquivistica/#sugerir, preencha a ficha de sugestão e toque em *Enviar sugestão*. A ficha confere a redação da definição enquanto você escreve. Não é preciso ter conta em nenhum serviço. A sugestão recebe um número e vai só para a Câmara Técnica: não é publicada. O nome, a instituição e o e-mail (opcional) servem apenas para a análise e para a Câmara responder, se precisar.
 
 **Direto pelo GitHub.** Em *Issues › New issue*, escolha um dos quatro modelos: novo termo, alteração de verbete, árvore e relações, ou correção. É preciso ter uma conta no GitHub (gratuita), e a sugestão fica pública com o seu usuário. O app também oferece esse caminho quando o banco de dados não responde.
 
@@ -39,9 +37,9 @@ Cada verbete registra: termo; definição; fonte; classificação; outras denomi
 
 ## Como a sugestão é analisada
 
-1. **Recebimento.** A sugestão chega ao banco de dados do dicionário e aparece no aplicativo como **Em análise**.
+1. **Recebimento.** A sugestão chega ao banco de dados do dicionário com a situação **Em análise**.
 2. **Triagem.** Confere-se se o termo já existe, se a fonte foi indicada e se a definição atende aos critérios formais. Se faltar algo e a pessoa tiver deixado e-mail, pede-se complemento por e-mail.
-3. **Deliberação.** A Câmara Técnica decide se acolhe, ajusta ou não acolhe a sugestão, e registra a decisão e a justificativa no banco. A justificativa aparece no aplicativo.
+3. **Deliberação.** A Câmara Técnica decide se acolhe, ajusta ou não acolhe a sugestão, e registra a decisão e a justificativa no banco, que é de uso interno.
 4. **Planilha.** A sugestão acolhida é lançada na planilha de seleção de termos, que continua sendo a fonte oficial do dicionário.
 5. **Publicação.** O site é regenerado a partir das planilhas e a mudança é anotada em `fonte/atualizacoes.json`.
 
@@ -49,7 +47,7 @@ Cada verbete registra: termo; definição; fonte; classificação; outras denomi
 
 ### Registrar a decisão
 
-No painel do banco de dados (Supabase), em *Table Editor › sugestoes*, preencha na linha da sugestão a **situacao** (Em análise, Incorporada, Não acolhida ou Duplicada), a **decisao** (justificativa, que é pública), o **verbete** e, quando incorporada, a **versao** do app. Marque **oculta** para spam ou conteúdo impróprio. O passo a passo está em [fonte/banco/LEIA-ME.md](fonte/banco/LEIA-ME.md).
+No painel do banco de dados (Supabase), em *Table Editor › sugestoes*, preencha na linha da sugestão a **situacao** (Em análise, Incorporada, Não acolhida ou Duplicada), a **decisao** (justificativa), o **verbete** e, quando incorporada, a **versao** do app. Marque **oculta** para spam ou conteúdo impróprio. O passo a passo está em [fonte/banco/LEIA-ME.md](fonte/banco/LEIA-ME.md).
 
 Marque como *Incorporada* só depois que a mudança estiver publicada no site.
 

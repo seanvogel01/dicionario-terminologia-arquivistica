@@ -8,8 +8,10 @@ REPO = 'seanvogel01/dicionario-terminologia-arquivistica'  # onde chegam as suge
 tpl = open(os.path.join(F, 'app_tpl.html'), encoding='utf-8').read()
 core = open(os.path.join(F, 'core.js'), encoding='utf-8').read().replace('</', '<\\/')
 atual = json.load(open(os.path.join(F, 'atualizacoes.json'), encoding='utf-8'))
-atual.sort(key=lambda u: u['data'], reverse=True)
-extra = 'window.REPO=%s;window.ATUAL=%s;' % (json.dumps(REPO), json.dumps(atual, ensure_ascii=False).replace('</', '<\\/'))
+atual.sort(key=lambda u: (u['data'], [int(x) for x in u.get('versao', '0').split('.')]), reverse=True)
+# o histórico de atualizações é registro interno: o app só mostra a versão e a data
+_v = next((u for u in atual if u.get('versao')), atual[0] if atual else {})
+extra = 'window.REPO=%s;window.VERSAO=%s;' % (json.dumps(REPO), json.dumps({'versao': _v.get('versao', ''), 'data': _v.get('data', '')}))
 # banco de dados do dicionário (fonte/banco/projeto.json): endereço e chave pública, que podem ficar no site
 _banco = os.path.join(F, 'banco', 'projeto.json')
 if os.path.exists(_banco):
@@ -78,7 +80,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET') return;
   const u=new URL(r.url);
-  // só o próprio site e as fontes ficam guardados; o banco de dados e o GitHub são sempre consultados na rede
+  // só o próprio site e as fontes ficam guardados; o envio de sugestões vai sempre pela rede
   if(u.origin!==location.origin && !/(^|\\.)fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname)) return;
   if(r.mode==='navigate'){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put('index.html',cp));return res;})

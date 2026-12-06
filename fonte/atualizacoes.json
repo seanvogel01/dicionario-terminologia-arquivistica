@@ -1,6 +1,16 @@
 [
   {
     "data": "2026-12-06",
+    "versao": "0.6.10",
+    "titulo": "Sugestões de uso interno da Câmara Técnica",
+    "itens": [
+      "Saiu do app a tela de sugestões recebidas e histórico de atualizações. As sugestões, as decisões e o histórico ficam só com a Câmara Técnica, no banco de dados.",
+      "Nome, instituição e e-mail de quem sugere não são publicados."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-06",
     "versao": "0.6.9",
     "titulo": "Banco de dados próprio e sugestões sem conta no GitHub",
     "itens": [

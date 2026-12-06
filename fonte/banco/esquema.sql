@@ -5,10 +5,10 @@
 -- Pode ser executado mais de uma vez: cria o que falta e não apaga dados.
 --
 -- Acesso público (o site, com a chave pública):
---   - lê o dicionário, o diagnóstico, as versões, o histórico e a lista pública de sugestões;
+--   - lê o dicionário e o diagnóstico, que já são publicados no app;
 --   - envia sugestões pela função enviar_sugestao;
---   - não lê nome, instituição nem e-mail de quem pediu sigilo, e não altera nem apaga nada.
--- A Câmara Técnica registra as decisões direto na tabela sugestoes, pelo painel do banco.
+--   - não lê as sugestões, as versões nem o histórico, e não altera nem apaga nada.
+-- As sugestões, as decisões, as versões e o histórico são de uso interno da Câmara Técnica, pelo painel do banco.
 
 -- ------------------------------------------------------------------ dicionário
 create table if not exists ramos (
@@ -128,17 +128,17 @@ create table if not exists sugestoes (
   nome          text not null default '' check (char_length(nome) <= 200),
   instituicao   text not null default '' check (char_length(instituicao) <= 200),
   email         text not null default '' check (char_length(email) <= 200),        -- nunca é público
-  mostrar_nome  boolean not null default true,
+  mostrar_nome  boolean not null default false,                                     -- reservado; as sugestões não são publicadas
   origem        text not null default 'app',                                         -- app ou github
   github        integer,                                                             -- número no GitHub, se veio de lá
   -- preenchidos pela Câmara Técnica
   situacao      text not null default 'Em análise'
                 check (situacao in ('Em análise', 'Incorporada', 'Não acolhida', 'Duplicada')),
-  decisao       text not null default '',       -- justificativa da decisão, pública
+  decisao       text not null default '',       -- justificativa da decisão
   decidida_em   date,
   verbete       text not null default '',       -- verbete a que se refere a decisão
   versao        text not null default '',       -- versão do app em que foi incorporada
-  oculta        boolean not null default false  -- spam ou conteúdo impróprio: some da lista pública
+  oculta        boolean not null default false  -- spam ou conteúdo impróprio
 );
 create unique index if not exists sugestoes_github on sugestoes (github) where github is not null;
 
@@ -178,14 +178,8 @@ begin
   return novo;
 end $$;
 
--- lista pública: sem e-mail, sem as ocultas, e com o nome só de quem autorizou
-create or replace view sugestoes_publicas as
-  select id, criada_em, tipo, termo, dados,
-         case when mostrar_nome then nome else '' end as nome,
-         case when mostrar_nome then instituicao else '' end as instituicao,
-         situacao, decisao, decidida_em, verbete, versao, github
-  from sugestoes
-  where not oculta;
+-- as sugestões não são publicadas: só a Câmara Técnica as lê, pelo painel do banco
+drop view if exists sugestoes_publicas;
 
 -- ------------------------------------------------------------------ carga a partir das planilhas
 -- As tabelas carga_* recebem os dados novos; aplicar_carga compara com o que está publicado,
@@ -264,7 +258,7 @@ begin
     if exists (select 1 from pg_roles where rolname = papel) then
       execute format('revoke all on all tables in schema public from %I', papel);
       execute format('revoke all on all functions in schema public from %I', papel);
-      execute format('grant select on ramos, nos_arvore, verbetes, remissivas, resolucoes, termos_diagnostico, ocorrencias, versoes, historico_verbetes, sugestoes_publicas to %I', papel);
+      execute format('grant select on ramos, nos_arvore, verbetes, remissivas, resolucoes, termos_diagnostico, ocorrencias to %I', papel);
       execute format('grant execute on function enviar_sugestao(text, text, jsonb, text, text, text, boolean, text) to %I', papel);
     end if;
   end loop;
@@ -272,13 +266,14 @@ end $$;
 revoke all on function enviar_sugestao(text, text, jsonb, text, text, text, boolean, text) from public;
 revoke all on function aplicar_carga(text) from public;
 
--- leitura pública do que é publicado (a tabela sugestoes não tem política: ninguém de fora a lê)
+-- leitura pública só do que o app já publica (sugestões, versões e histórico não têm política: ninguém de fora os lê)
 do $$
 declare t text;
 begin
-  foreach t in array array['ramos', 'nos_arvore', 'verbetes', 'remissivas', 'resolucoes', 'termos_diagnostico',
-                           'ocorrencias', 'versoes', 'historico_verbetes'] loop
+  foreach t in array array['ramos', 'nos_arvore', 'verbetes', 'remissivas', 'resolucoes', 'termos_diagnostico', 'ocorrencias'] loop
     execute format('drop policy if exists leitura_publica on %I', t);
     execute format('create policy leitura_publica on %I for select using (true)', t);
   end loop;
 end $$;
+drop policy if exists leitura_publica on versoes;
+drop policy if exists leitura_publica on historico_verbetes;

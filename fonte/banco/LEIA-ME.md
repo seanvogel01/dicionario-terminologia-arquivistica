@@ -43,13 +43,13 @@ pode ser colado no editor de SQL do painel do Supabase (SQL Editor › Run).
 No painel do Supabase, em **Table Editor › sugestoes**, cada sugestão é uma linha. Para decidir, preencha:
 
 - **situacao**: Em análise, Incorporada, Não acolhida ou Duplicada. A data da decisão é preenchida sozinha.
-- **decisao**: a justificativa, que aparece na lista pública do app.
+- **decisao**: a justificativa.
 - **verbete**: o verbete a que a decisão se refere.
 - **versao**: a versão do app em que a sugestão entrou, quando incorporada.
-- **oculta**: marque para spam ou conteúdo impróprio. A sugestão some da lista pública.
+- **oculta**: marque para spam ou conteúdo impróprio, para separar da análise.
 
-As colunas **nome**, **instituicao** e **email** são de quem sugeriu. O e-mail nunca aparece no app, e o nome e
-a instituição só aparecem quando **mostrar_nome** está marcado.
+As colunas **nome**, **instituicao** e **email** são de quem sugeriu. As sugestões, as decisões, as versões e o
+histórico são de uso interno: nada disso aparece no app nem pode ser lido com a chave pública.
 
 Para levar as sugestões incorporadas à planilha: `python3 fonte/exportar_sugestoes.py`. O arquivo traz o
 e-mail de quem sugeriu: não publique.
@@ -58,11 +58,10 @@ e-mail de quem sugeriu: não publique.
 
 Com a chave pública, que está no site:
 
-- ler o dicionário, a árvore, o diagnóstico, as versões e o histórico;
-- ler a lista pública de sugestões (`sugestoes_publicas`), sem e-mail e sem as ocultas;
+- ler o dicionário, a árvore e o diagnóstico, que já são publicados no app;
 - enviar sugestões pela função `enviar_sugestao`, que confere os campos, descarta robôs e limita envios em massa.
 
-Não pode ler a tabela de sugestões, alterar nem apagar nada. Essas regras estão em `esquema.sql`, na parte
+Não pode ler as sugestões, as versões nem o histórico, e não pode alterar nem apagar nada. Essas regras estão em `esquema.sql`, na parte
 "permissões".
 
 ## Cópia de segurança

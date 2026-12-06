@@ -546,7 +546,7 @@ var MARK='<svg class="brandmark" viewBox="0 0 34 34" aria-hidden="true"><rect wi
 /* ---------- estado ---------- */
 var TABS=[['inicio','Início'],['arvore','Árvore'],['dicionario','Dicionário'],['termos','Termos'],['resolucoes','Resoluções']];
 var VIEWS={inicio:'Início',arvore:'Árvore de domínio',dicionario:'Dicionário',termos:'Termos nas resoluções',
-  resolucoes:'Resoluções do Conarq',busca:'Busca',sobre:'Sobre esta base',sugerir:'Sugerir ao dicionário',sugestoes:'Sugestões e atualizações'};
+  resolucoes:'Resoluções do Conarq',busca:'Busca',sobre:'Sobre esta base',sugerir:'Sugerir ao dicionário'};
 var st={view:'inicio',stack:[],q:{dicionario:'',termos:'',resolucoes:'',busca:''},
   f:{ramo:'',anel:'',enc:'',conv:'',classe:'',status:''},
   lim:{termos:50,busca:30}, open:{}, tbl:{}};
@@ -915,7 +915,7 @@ function vSobre(){
   }
   h+='<section class="sec"><div class="card fields"><div class="field"><p>Aplicativo desenvolvido pela <b>Câmara Técnica de Terminologia Arquivística</b>. '+
     'Reúne o dicionário em construção, a árvore de domínio que organiza os termos e as definições encontradas nas resoluções do Conarq.</p></div>'+
-    (ATUAL.length?'<p class="note">'+(ATUAL[0].versao?'Versão '+esc(ATUAL[0].versao)+' do aplicativo. ':'')+'Dados atualizados em '+dataBR(ATUAL[0].data)+'.</p>':'')+'</div></section>';
+    (VERSAO?'<p class="note">'+(VERSAO.versao?'Versão '+esc(VERSAO.versao)+' do aplicativo. ':'')+'Dados atualizados em '+dataBR(VERSAO.data)+'.</p>':'')+'</div></section>';
   h+='<section class="sec"><div class="sec-h"><h3>O que você encontra</h3></div><div class="facts">'+
     [['arvore','Árvore de domínio','Os termos organizados em 8 ramos',ARVTOTAL],
      ['dicionario','Dicionário','Verbetes com proposta de definição',C.verbetes.length],
@@ -937,7 +937,7 @@ function vSobre(){
      'Resoluções do Conarq'].map(esc).join('\n')+'</p></div>'+
     '<p class="note">A fonte completa de cada definição está na ficha do verbete.</p></div></section>';
   h+='<section class="sec"><div class="sec-h"><h3>Licença dos dados</h3></div><div class="card fields"><div class="field"><p>'+esc('Os dados do dicionário (árvore de domínio, verbetes e diagnóstico) são publicados sob a licença Creative Commons Atribuição-SemDerivações 3.0 (CC BY-ND 3.0), a mesma do portal do Conarq. Podem ser reproduzidos, com indicação da fonte. A adaptação e a incorporação em outros vocabulários dependem de autorização do Conarq.')+'</p></div></div></section>';
-  if(BANCO) h+='<section class="sec"><div class="sec-h"><h3>Sugestões e privacidade</h3></div><div class="card fields"><div class="field"><p>'+esc('As sugestões ficam guardadas no banco de dados do dicionário. Na lista pública aparecem o termo, o texto da sugestão, a situação e a decisão da Câmara Técnica. O nome e a instituição de quem sugeriu só aparecem se a pessoa autorizar. O e-mail nunca é publicado: serve apenas para a Câmara Técnica responder. Os dados pessoais são usados somente na análise das sugestões (Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais).')+'</p></div></div></section>';
+  if(BANCO) h+='<section class="sec"><div class="sec-h"><h3>Sugestões e privacidade</h3></div><div class="card fields"><div class="field"><p>'+esc('As sugestões ficam guardadas no banco de dados do dicionário e são vistas apenas pela Câmara Técnica. Nome, instituição e e-mail de quem sugere não são publicados e são usados somente na análise das sugestões (Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais).')+'</p></div></div></section>';
   h+=cartaoContribua();
   return h;
 }
@@ -948,11 +948,11 @@ function sugiraEste(q){
 }
 function cartaoContribua(){
   return '<section class="sec"><div class="contrib"><h3>Contribua com o dicionário</h3><p>Sentiu falta de um termo, viu uma definição a melhorar ou encontrou um erro? '+
-    'Envie uma sugestão à Câmara Técnica e acompanhe a análise.</p><div class="row"><button class="cta" data-sug="novo">Sugerir um termo</button>'+
-    '<button class="cta sec2" data-go="sugestoes">Sugestões e atualizações</button></div></div></section>';
+    'Envie uma sugestão à Câmara Técnica.</p><div class="row"><button class="cta" data-sug="novo">Sugerir um termo</button>'+
+    '<button class="cta sec2" data-sug="correcao">Apontar um erro</button></div></div></section>';
 }
 /* ---------- SUGESTÕES: conferência terminológica ---------- */
-var REPO=window.REPO||'', ATUAL=window.ATUAL||[];
+var REPO=window.REPO||'', VERSAO=window.VERSAO||null;
 var ARTIGOS=['o','a','os','as','um','uma','uns','umas'];
 var MAUS_INICIOS=['e','sao','refere-se','referem-se','trata-se','consiste','consistem','designa','diz-se','significa','corresponde','denomina-se',
   'entende-se','considera-se','compreende','abrange','indica','define-se','representa','serve','permite','visa','ocorre','quando','onde',
@@ -998,12 +998,12 @@ var REQ={novo:['termo','def','fonte'],alterar:['termo','novo','fonte','just'],ar
 var ROT={termo:'Termo',def:'Definição proposta',sup:'Termo superordenado',ramo:'Ramo da árvore',classe:'Classificação',gram:'Indicativo de gramática',
   outras:'Outras denominações',desac:'Termo desaconselhado',escopo:'Nota de escopo',linguas:'Termo em outras línguas',fonte:'Fonte',
   just:'Justificativa',novo:'Como deve ficar',erro:'O que está errado',rel:'Tipo de mudança',relac:'Termo relacionado',nome:'Proponente',inst:'Instituição',
-  email:'E-mail',mostrar:'Mostrar meu nome na lista pública'};
+  email:'E-mail'};
 var SUG_VAZIA={tipo:'novo',termo:'',def:'',sup:'',ramo:'',classe:'',gram:'',outras:'',desac:'',escopo:'',linguas:'',fonte:'',just:'',
-  campo:'definicao',novo:'',rel:RELS[0],relac:'',erro:'',nome:'',inst:'',email:'',mostrar:'sim'};
+  campo:'definicao',novo:'',rel:RELS[0],relac:'',erro:'',nome:'',inst:'',email:''};
 // banco de dados do dicionário (fonte/banco): quando configurado, a sugestão vai direto para ele, sem conta no GitHub
 var BANCO=window.BANCO&&window.BANCO.url&&window.BANCO.chave?window.BANCO:null;
-var PESSOAIS=['nome','inst','email','mostrar'];
+var PESSOAIS=['nome','inst','email'];
 function sugNova(){ var o={}; for(var k in SUG_VAZIA) o[k]=SUG_VAZIA[k]; return o; }
 st.sug=sugNova(); st.sugRev=false; st.sugErr=[];
 try{ var rasc=JSON.parse(localStorage.getItem('dta-sugestao')||'null'); if(rasc&&typeof rasc==='object') for(var rk in SUG_VAZIA) if(typeof rasc[rk]==='string') st.sug[rk]=rasc[rk]; }catch(e){}
@@ -1082,7 +1082,7 @@ function fg(id,opt){
   else if(opt.ta) ctl='<textarea id="s-'+id+'" data-s="'+id+'" rows="'+(opt.rows||4)+'"'+(opt.ph?' placeholder="'+esc(opt.ph)+'"':'')+'>'+esc(val)+'</textarea>';
   else ctl='<input id="s-'+id+'" data-s="'+id+'" type="text" autocomplete="off" value="'+esc(val)+'"'+(opt.list?' list="'+opt.list+'"':'')+
     (opt.ph?' placeholder="'+esc(opt.ph)+'"':'')+'>';
-  return '<div class="fg'+(err?' err':'')+'"><label for="s-'+id+'">'+esc(lab)+(id==='campo'||id==='rel'||id==='mostrar'?'':'<small>'+(req?'obrigatório':'opcional')+'</small>')+'</label>'+
+  return '<div class="fg'+(err?' err':'')+'"><label for="s-'+id+'">'+esc(lab)+(id==='campo'||id==='rel'?'':'<small>'+(req?'obrigatório':'opcional')+'</small>')+'</label>'+
     (opt.hint?'<span class="hint">'+opt.hint+'</span>':'')+ctl+'</div>';
 }
 function limparBtn(rot){
@@ -1107,7 +1107,7 @@ function vSugerir(){
   if(st.sugRev) return vSugRevisao();
   if(st.sugEnviada) return vSugOk();
   var h='<p class="note" style="font-size:15px;margin-bottom:16px">Proponha um termo novo ou uma melhoria. A sugestão é enviada à Câmara Técnica de Terminologia Arquivística '+
-    (BANCO?'e fica registrada na lista pública de sugestões, onde pode ser acompanhada. Não é preciso ter conta em nenhum serviço.':'pelo GitHub, onde fica registrada e pode ser acompanhada.')+'</p>';
+    (BANCO?'e analisada por ela. Não é preciso ter conta em nenhum serviço.':'pelo GitHub, onde fica registrada e pode ser acompanhada.')+'</p>';
   h+='<div class="seg" role="group" aria-label="Tipo de sugestão" style="margin-bottom:22px">'+TIPOS.map(function(t){
     return '<button data-stipo="'+t[0]+'" aria-pressed="'+(s.tipo===t[0])+'"><b>'+t[1]+'</b><small>'+t[2]+'</small></button>';}).join('')+'</div>';
   if(st.sugErr.length) h+='<div class="aviso erro" id="sug-erro" style="margin-bottom:16px">Falta preencher: <b>'+st.sugErr.map(function(k){
@@ -1150,9 +1150,8 @@ function vSugerir(){
     f+=fg('termo',{label:'Termo ou lugar do app',ph:'acervo; ou “Resolução nº 23”; ou “tela Início”'})+
       fg('erro',{ta:1,rows:3})+fg('novo',{ta:1,rows:3})+fg('fonte',{ta:1,rows:2});
   }
-  f+=fg('nome',{label:'Seu nome',hint:BANCO?'Aparece junto da sugestão na lista pública, se você autorizar logo abaixo.':'Aparece junto da sugestão, que é pública.'})+fg('inst',{});
-  if(BANCO) f+=fg('mostrar',{options:[['sim','Sim, pode mostrar meu nome e minha instituição'],['nao','Não, só a Câmara Técnica vê']]})+
-    fg('email',{hint:'Não aparece em lugar nenhum. Serve só para a Câmara Técnica responder, se precisar.',ph:'nome@instituicao.gov.br'})+
+  f+=fg('nome',{label:'Seu nome',hint:BANCO?'Só a Câmara Técnica vê.':'Aparece junto da sugestão, que é pública.'})+fg('inst',{});
+  if(BANCO) f+=fg('email',{hint:'Só a Câmara Técnica vê. Serve para ela responder, se precisar.',ph:'nome@instituicao.gov.br'})+
     '<div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><label for="s-confirmacao">Não preencha este campo</label>'+
     '<input id="s-confirmacao" type="text" tabindex="-1" autocomplete="off"></div>';
   h+='<div class="form">'+f+'<button class="cta" data-srev="1">Revisar e enviar</button>'+
@@ -1171,14 +1170,14 @@ function montarSugestao(){
   else if(s.tipo==='arvore'){ add('Tipo de mudança',s.rel); add('Posição atual',posicaoDe(t)); add('Ramo proposto',s.ramo); add('Termo superordenado proposto',s.sup);
     add('Termo relacionado',s.relac); add('Justificativa',s.just); add('Fonte',s.fonte); }
   else { add('O que está errado',s.erro); add('Como deve ficar',s.novo); add('Fonte',s.fonte); }
-  if(s.mostrar!=='nao'&&(s.nome.trim()||s.inst.trim())) add('Proponente',[s.nome.trim(),s.inst.trim()].filter(Boolean).join(' — '));
+  if(!BANCO&&(s.nome.trim()||s.inst.trim())) add('Proponente',[s.nome.trim(),s.inst.trim()].filter(Boolean).join(' — '));
   var cs=conferir(t,defConferida());
   if(cs.length) sec.push('### Conferência automática da definição\n'+cs.map(function(c){return '- '+(c.ok?'✅':'⚠️')+' '+c.msg;}).join('\n'));
   var dados={v:1}; for(var k in SUG_VAZIA){ var val=String(s[k]||'').trim(); if(val&&PESSOAIS.indexOf(k)<0) dados[k]=val; }
   var banco={}; for(var b in dados) banco[b]=dados[b]; delete banco.v; if(s.tipo!=='alterar') delete banco.campo; if(s.tipo!=='arvore') delete banco.rel;
   if(s.tipo==='alterar'){ banco.campo_rotulo=campoRot; banco.atual=atualDe(t,s.campo)||''; }
   if(s.tipo==='arvore') banco.posicao=posicaoDe(t)||'';
-  if(s.mostrar!=='nao'){ if(s.nome.trim()) dados.nome=s.nome.trim(); if(s.inst.trim()) dados.inst=s.inst.trim(); }
+  if(!BANCO){ if(s.nome.trim()) dados.nome=s.nome.trim(); if(s.inst.trim()) dados.inst=s.inst.trim(); }
   if(s.tipo!=='alterar') delete dados.campo; if(s.tipo!=='arvore') delete dados.rel;
   var json=JSON.stringify(dados).replace(/</g,'\\u003c').replace(/>/g,'\\u003e');
   var corpo='**Tipo de sugestão:** '+TIPOS.filter(function(x){return x[0]===s.tipo;})[0][1]+'\n**Termo:** '+t+'\n\n'+sec.join('\n\n')+
@@ -1193,17 +1192,17 @@ function enviarSugestao(armadilha){
   st.envio='enviando'; render();
   fetch(BANCO.url+'/rest/v1/rpc/enviar_sugestao',{method:'POST',headers:{apikey:BANCO.chave,'Content-Type':'application/json'},
     body:JSON.stringify({tipo:s.tipo,termo:s.termo.trim(),dados:m.dados,nome:s.nome.trim(),instituicao:s.inst.trim(),
-      email:String(s.email||'').trim(),mostrar_nome:s.mostrar!=='nao',confirmacao:armadilha||''})})
+      email:String(s.email||'').trim(),mostrar_nome:false,confirmacao:armadilha||''})})
     .then(function(r){ return r.json().catch(function(){return null;}).then(function(j){
       if(!r.ok) throw new Error(j&&j.message?j.message:'código '+r.status); return j; }); })
-    .then(function(id){ st.envio=''; st.sugGithub=false; st.sugEnviada={id:id,termo:s.termo.trim()}; limparFicha(); st.sugRev=false; iss.st='idle'; render(); scrollTop(); })
+    .then(function(id){ st.envio=''; st.sugGithub=false; st.sugEnviada={id:id,termo:s.termo.trim(),email:String(s.email||'').trim()}; limparFicha(); st.sugRev=false; render(); scrollTop(); })
     .catch(function(e){ st.envio='erro:'+(e&&e.message&&!/fetch/i.test(e.message)?e.message:''); render(); });
 }
 function vSugOk(){
   var e=st.sugEnviada;
   return '<div class="contrib" style="margin-bottom:22px" role="status"><h3>Sugestão recebida</h3><p>'+(e.id?'Sua sugestão sobre “'+esc(e.termo)+'” foi registrada com o número <b>'+esc(String(e.id))+'</b>. ':'Sua sugestão foi registrada. ')+
-    'A Câmara Técnica vai analisá-la, e a decisão aparece na lista de sugestões recebidas.</p>'+
-    '<div class="row"><button class="cta" data-go="sugestoes">Ver sugestões recebidas</button><button class="cta sec2" data-snova="1">Fazer outra sugestão</button></div></div>';
+    'A Câmara Técnica vai analisá-la'+(String(e.email||'')?' e, se precisar, responde pelo e-mail que você deixou':'')+'.</p>'+
+    '<div class="row"><button class="cta" data-snova="1">Fazer outra sugestão</button><button class="cta sec2" data-go="inicio">Voltar ao início</button></div></div>';
 }
 function previa(corpo){
   return corpo.replace(/\n\n---\n[\s\S]*$/,'').split('\n\n').map(function(bl){
@@ -1218,7 +1217,7 @@ function blocoGithub(m){
     '<a class="cta'+(m.longo?' sec2':'')+'" href="'+esc(m.url)+'" target="_blank" rel="noopener">Abrir no GitHub para enviar</a>'+
     (m.longo?'':'<button class="cta sec2" data-scopiar="1">Copiar o texto</button>')+
     '<p class="note" id="sug-copiado" aria-live="polite"></p>'+
-    '<p class="note">O GitHub abre com a sugestão já preenchida. Entre na sua conta (ou crie uma, é grátis) e toque no botão verde <b>Create</b> para enviar.</p>';
+    '<p class="note">O GitHub abre com a sugestão já preenchida. Entre na sua conta (ou crie uma, é grátis) e toque no botão verde <b>Create</b> para enviar. No GitHub, a sugestão fica pública, com o seu usuário; o nome e o e-mail da ficha não vão junto.</p>';
 }
 function vSugRevisao(){
   var m=montarSugestao();
@@ -1229,7 +1228,7 @@ function vSugRevisao(){
       '<div class="field" style="margin-top:12px"><div class="lbl">Texto da sugestão</div><div class="prev" id="sug-texto" tabindex="0">'+previa(m.corpo)+'</div></div></div>'+
       (erro?'<div class="aviso erro" style="margin-bottom:14px" role="alert">Não consegui enviar agora'+(st.envio.length>5?' ('+esc(st.envio.slice(5))+')':'')+'. Confira a conexão e tente de novo, ou envie pelo GitHub, logo abaixo.</div>':'')+
       '<div class="form" style="gap:10px"><button class="cta" data-senviar="1"'+(enviando?' disabled':'')+'>'+(enviando?'<span class="spin"></span>Enviando…':'Enviar sugestão')+'</button>'+
-      '<p class="note">'+(st.sug.mostrar==='nao'?'Na lista pública, a sugestão aparece sem o seu nome.':'Na lista pública, a sugestão aparece com o seu nome e a sua instituição, se preenchidos.')+' O e-mail não aparece.</p>'+
+      '<p class="note">A sugestão vai só para a Câmara Técnica. Nome, instituição e e-mail não são publicados.</p>'+
       (erro||st.sugGithub?blocoGithub(m):'<button class="btn-link" data-sgithub="1" style="align-self:center;padding:6px">Prefere enviar pelo GitHub?</button>')+
       limparBtn('Limpar a ficha')+'</div>';
   }
@@ -1242,78 +1241,19 @@ function vSugRevisao(){
     (m.longo?'':'<button class="cta sec2" data-scopiar="1">Copiar o texto</button>')+
     '<p class="note" id="sug-copiado" aria-live="polite"></p>'+
     '<p class="note">O GitHub abre com a sugestão já preenchida. Entre na sua conta (ou crie uma, é grátis) e toque no botão verde <b>Create</b> para enviar. '+
-    'Depois ela aparece em <button class="btn-link" data-go="sugestoes">Sugestões recebidas</button>.</p>'+
+    '</p>'+
     limparBtn('Já enviei: limpar a ficha')+'</div>';
 }
 
-/* ---------- SUGESTÕES: recebidas e atualizações ---------- */
-var iss={st:'idle',items:[]};
-function carregarSugestoes(force){
-  if(iss.st==='loading'||(iss.st!=='idle'&&!force)) return;
-  iss.st='loading';
-  (BANCO?fetch(BANCO.url+'/rest/v1/sugestoes_publicas?select=*&order=id.desc&limit=200',{headers:{apikey:BANCO.chave}})
-    :fetch('https://api.github.com/repos/'+REPO+'/issues?state=all&per_page=100',{headers:{Accept:'application/vnd.github+json'}}))
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
-    .then(function(j){ iss.items=BANCO?j:j.filter(function(x){return !x.pull_request;}); iss.st='ok'; })
-    .catch(function(){ iss.st='err'; })
-    .then(function(){ if(st.view==='sugestoes'&&!st.stack.length) render(); });
-}
-var SIT_COR={'Em análise':'warn','Incorporada':'ok','Não acolhida':'crit','Duplicada':''};
-function situacao(i){
-  if(BANCO) return [SIT_COR[i.situacao]||'',i.situacao];
-  if(i.state==='open') return ['warn','Em análise'];
-  if(i.state_reason==='completed') return ['ok','Incorporada'];
-  if(i.state_reason==='not_planned') return ['crit','Não acolhida'];
-  return ['',i.state_reason==='duplicate'?'Duplicada':'Encerrada'];
-}
-function cartaoSugestao(i){
-  var s=situacao(i), quem=[i.nome,i.instituicao].filter(Boolean).join(' — ');
-  return '<div class="tcard"><div class="tc-name">'+esc(i.termo)+'</div>'+
-    (i.decisao?'<p class="note" style="margin:6px 0 0"><b>Decisão:</b> '+esc(i.decisao)+'</p>':'')+
-    '<div class="tc-foot"><span class="tag '+s[0]+'">'+esc(s[1])+'</span><span class="tag">'+esc(TIPO_ROT[i.tipo]||i.tipo)+'</span>'+
-    '<span class="type">nº '+esc(String(i.id))+' · '+dataBR(i.criada_em)+(quem?' · '+esc(quem):'')+(i.versao?' · incorporada na versão '+esc(i.versao):'')+'</span></div></div>';
-}
 function dataBR(iso){ var m=String(iso||'').match(/^(\d{4})-(\d{2})-(\d{2})/); return m?m[3]+'/'+m[2]+'/'+m[1]:''; }
-function vSugestoes(){
-  var gh='https://github.com/'+REPO+'/issues';
-  var h='<div class="contrib" style="margin-bottom:26px"><h3>Contribua com o dicionário</h3><p>Proponha um termo novo, melhore uma definição ou aponte um erro. '+
-    'A Câmara Técnica analisa cada sugestão.</p><div class="row"><button class="cta" data-sug="novo">Sugerir um termo</button>'+
-    '<button class="cta sec2" data-sug="correcao">Apontar um erro</button></div></div>';
-  var aoVivo=window.SITE||BANCO;
-  h+='<section class="sec"><div class="sec-h"><h3>Sugestões recebidas</h3>'+(aoVivo&&iss.st!=='loading'?'<button class="btn-link" data-sreload="1">Atualizar</button>':'')+'</div>';
-  if(!aoVivo){
-    h+='<p class="note">A lista ao vivo fica no GitHub. <a class="btn-link" href="'+gh+'" target="_blank" rel="noopener">Abrir as sugestões no GitHub</a></p>';
-  } else if(iss.st==='idle'||iss.st==='loading'){
-    h+='<div class="loading"><span class="spin"></span>Buscando as sugestões…</div>'; carregarSugestoes();
-  } else if(iss.st==='err'){
-    h+='<div class="aviso">Não consegui buscar as sugestões agora. Confira a conexão e toque em Atualizar'+(BANCO?'.':', ou <a class="btn-link" href="'+gh+'" target="_blank" rel="noopener">abra a lista no GitHub</a>.')+'</div>';
-  } else if(!iss.items.length){
-    h+='<p class="empty" style="padding:22px 12px">Ainda não há sugestões. A primeira pode ser a sua.</p>';
-  } else {
-    var c={}; iss.items.forEach(function(i){ var s=situacao(i)[1]; c[s]=(c[s]||0)+1; });
-    h+='<p class="count">'+Object.keys(c).map(function(k){return '<b>'+c[k]+'</b> '+esc(k.toLowerCase());}).join(' · ')+'</p><div class="list">'+
-      iss.items.map(function(i){ if(BANCO) return cartaoSugestao(i); var m=String(i.title).match(/^\[([^\]]+)\]\s*(.*)$/), s=situacao(i);
-        return '<a class="tcard" href="'+esc(i.html_url)+'" target="_blank" rel="noopener"><div class="tc-name">'+esc(m?m[2]:i.title)+'</div>'+
-          '<div class="tc-foot"><span class="tag '+s[0]+'">'+esc(s[1])+'</span>'+(m?'<span class="tag">'+esc(m[1])+'</span>':'')+
-          '<span class="type">#'+i.number+' · '+dataBR(i.created_at)+(i.comments?' · '+i.comments+' '+pl(i.comments,'comentário','comentários'):'')+'</span></div></a>';
-      }).join('')+'</div>';
-  }
-  h+='</section><section class="sec"><div class="sec-h"><h3>Atualizações do dicionário</h3></div>';
-  h+=ATUAL.length?'<div class="list">'+ATUAL.map(function(u){
-    return '<div class="card upd"><time>'+dataBR(u.data)+(u.versao?' · versão '+esc(u.versao):'')+'</time><h4>'+esc(u.titulo)+'</h4><ul>'+(u.itens||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
-      ((u.sugestoes||[]).length?'<p class="note" style="margin-top:8px">Sugestões atendidas: '+u.sugestoes.map(function(n){
-        return BANCO?'nº '+esc(String(n)):'<a class="btn-link" href="'+gh+'/'+n+'" target="_blank" rel="noopener">#'+n+'</a>';}).join(', ')+'</p>':'')+'</div>';
-  }).join('')+'</div>':'<p class="note">Ainda não há atualizações registradas.</p>';
-  return h+'</section>';
-}
 
 /* ---------- renderização ---------- */
-var SOBREPOSTAS={busca:1,sobre:1,sugerir:1,sugestoes:1};
+var SOBREPOSTAS={busca:1,sobre:1,sugerir:1};
 function viewHtml(){
   var top=st.stack[st.stack.length-1];
   if(top) return top.t==='termo'?vTermo(top.k):top.t==='sug'?vSugerir():vRes(top.k);
   return ({inicio:vInicio,arvore:vArvore,dicionario:vDicionario,termos:vTermos,resolucoes:vResolucoes,busca:vBusca,sobre:vSobre,
-    sugerir:vSugerir,sugestoes:vSugestoes}[st.view]||vInicio)();
+    sugerir:vSugerir}[st.view]||vInicio)();
 }
 function render(){
   var top=st.stack[st.stack.length-1];
@@ -1349,7 +1289,7 @@ document.addEventListener('click',function(e){
     return go(st.prev&&!SOBREPOSTAS[st.prev]?st.prev:'inicio'); }
   if(d.install){ if(installEvt){ installEvt.prompt(); installEvt.userChoice.then(function(){ installEvt=null; render(); }); } return; }
   if(d.tab) return go(d.tab);
-  if(d.go){ if(d.go==='sugestoes') st.sugEnviada=null; if(SOBREPOSTAS[d.go]&&!SOBREPOSTAS[st.view]) st.prev=st.view; return go(d.go); }
+  if(d.go){ if(SOBREPOSTAS[d.go]&&!SOBREPOSTAS[st.view]) st.prev=st.view; return go(d.go); }
   if(d.fakesearch){ st.prev=st.view; go('busca'); var i=document.getElementById('q-busca'); if(i) i.focus(); return; }
   if(d.ramo){ st.open['R'+d.ramo]=true; go('arvore'); return scrollToId('ramo-'+d.ramo); }
   if(d.termo) return openTermo(d.termo);
@@ -1376,7 +1316,6 @@ document.addEventListener('click',function(e){
     st.sugLimpar=false;
     limparFicha(); st.sugRev=false; st.sugErr=[];
     salvarRascunho(); render(); return scrollTop(); }
-  if(d.sreload){ carregarSugestoes(true); return render(); }
 });
 var qTimer=null;
 var sTimer=null;
@@ -1406,10 +1345,10 @@ window.appVoltar=function(){
 };
 window.addEventListener('hashchange',function(){
   if(st.skipHash){ st.skipHash=false; return; }
-  var h=location.hash.slice(1); if(h==='painel') h='inicio';
+  var h=location.hash.slice(1); if(h==='painel') h='inicio'; if(h==='sugestoes') h='sugerir';
   if(VIEWS[h]&&(h!==st.view||st.stack.length)){ st.view=h; st.stack=[]; render(); anim(); scrollTop(); }
 });
-var h0=location.hash.slice(1); if(h0==='painel') h0='inicio'; if(VIEWS[h0]) st.view=h0;
+var h0=location.hash.slice(1); if(h0==='painel') h0='inicio'; if(h0==='sugestoes') h0='sugerir'; if(VIEWS[h0]) st.view=h0;
 render(); anim();
 })();
 </script>

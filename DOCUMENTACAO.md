@@ -24,7 +24,7 @@ As planilhas são a fonte oficial do dicionário. Tudo o que está em `index.htm
 | `data/ocorrencias.json` | as 2.085 definições literais das resoluções, carregadas quando se abre a ficha de um termo | não (gerado) |
 | `icons/` | ícones do app | gerados por `fonte/make_icons.py` |
 | `fonte/app_tpl.html` | modelo do app: toda a aparência (CSS) e todo o comportamento (JavaScript) | **sim** |
-| `fonte/atualizacoes.json` | histórico de atualizações mostrado no app | **sim** |
+| `fonte/atualizacoes.json` | registro interno das versões; o app mostra só a versão e a data atuais | **sim** |
 | `fonte/notas_de_escopo.json` | notas de escopo, só para planilhas no formato anterior | **sim** |
 | `fonte/equivalencias.json` | outras formas do nome dos verbetes, usadas nas resoluções | **sim** |
 | `fonte/ajustes.json` | ajustes validados que ainda não estão na planilha: definições, árvore e encaminhamentos | **sim** |
@@ -209,7 +209,6 @@ Um só arquivo, com três partes: o CSS, a estrutura mínima da página (barra s
 | `#busca` | Busca em tudo | `vBusca` |
 | `#sobre` | Sobre: instalação, o que é o app, o que ele traz, como ler e fontes principais | `vSobre` |
 | `#sugerir` | Ficha de sugestão | `vSugerir`, `vSugRevisao` |
-| `#sugestoes` | Sugestões recebidas e histórico de atualizações | `vSugestoes` |
 | (sem endereço) | Ficha de um termo e ficha de uma resolução, abertas por cima da tela atual | `vTermo`, `vRes` |
 
 Cada tela é uma função que devolve HTML. `render()` redesenha a página; `go(tela)` troca de tela; `push(...)` abre uma ficha por cima e `back()` volta. Os cliques são tratados em um único lugar, pelos atributos `data-...` dos botões.
@@ -225,13 +224,13 @@ A ficha de sugestão espelha as colunas da `Plan1` e a estrutura de verbete da I
 - **Envio** (`enviarSugestao`): com o banco configurado (`window.BANCO`, gerado por `build_site.py` a partir de `fonte/banco/projeto.json`), o app chama a função `enviar_sugestao` do banco com a chave pública e mostra o número recebido. A ficha tem um campo-armadilha invisível contra robôs. Se o banco não responder, ou sem banco configurado, o app monta um título padronizado (`[Novo termo] acervo`) e um texto e abre a página de nova *Issue* do GitHub com os dois já preenchidos (`montarSugestao`). O e-mail nunca vai para o texto do GitHub, e o nome só vai se a pessoa autorizar.
 - **Bloco de dados:** no fim do texto vai um comentário invisível, `<!-- dados: {...} -->`, com os campos da ficha em JSON. É dele que o `exportar_sugestoes.py` lê os campos, sem depender da formatação do texto.
 
-A tela *Sugestões recebidas* lê a visão `sugestoes_publicas` do banco (sem e-mail, sem as ocultas e com o nome só de quem autorizou), mostrando a situação e a justificativa da decisão. Sem banco configurado, consulta a lista pública de *Issues* (`api.github.com`), sem precisar de conta. A situação mostrada vem do próprio GitHub: aberta = em análise; fechada como concluída = incorporada; fechada como não planejada = não acolhida. O tipo é lido do começo do título.
+O app não mostra as sugestões recebidas nem o histórico de atualizações: são de uso interno da Câmara Técnica, no banco de dados. Quem sugere vê só o número da sua sugestão, na confirmação do envio. O endereço antigo `#sugestoes` leva à ficha de sugestão.
 
 O endereço do repositório que recebe as sugestões está em `REPO`, no começo de `fonte/build_site.py` e de `fonte/exportar_sugestoes.py`. Se o repositório mudar de nome ou de dono, altere nos dois.
 
 ### Uso sem internet
 
-O `sw.js` guarda a página, os dados, os ícones e as fontes na primeira visita. A página é sempre buscada primeiro na rede, para que as atualizações cheguem, e vem do aparelho quando não há conexão. A lista de sugestões nunca é guardada: é sempre buscada na hora e, sem internet, o app avisa e oferece o link do GitHub. O nome do cache muda sozinho quando o conteúdo muda, o que faz os aparelhos baixarem a versão nova.
+O `sw.js` guarda a página, os dados, os ícones e as fontes na primeira visita. A página é sempre buscada primeiro na rede, para que as atualizações cheguem, e vem do aparelho quando não há conexão. O envio de sugestões vai sempre pela rede; sem internet, o app avisa e oferece o caminho do GitHub. O nome do cache muda sozinho quando o conteúdo muda, o que faz os aparelhos baixarem a versão nova.
 
 ## Apps para Android e iPhone
 
@@ -287,7 +286,7 @@ Grava `arvore/Arvore_de_dominio_versao_0.4.xlsx` com a árvore que está no app:
 
 ## Histórico de atualizações
 
-`fonte/atualizacoes.json` é uma lista; cada entrada tem `data` (AAAA-MM-DD), `titulo`, `itens` (lista de frases) e `sugestoes` (números das *Issues* atendidas), e pode ter `versao` (por exemplo, `"0.4"`). A versão da entrada mais recente é a versão do aplicativo: aparece na tela *Sobre* e, em cada entrada que a tiver, no histórico. A ordem no arquivo não importa: o app mostra da mais recente para a mais antiga. A data da entrada mais recente aparece na tela *Sobre*.
+`fonte/atualizacoes.json` é uma lista; cada entrada tem `data` (AAAA-MM-DD), `titulo`, `itens` (lista de frases) e `sugestoes` (números das *Issues* atendidas), e pode ter `versao` (por exemplo, `"0.4"`). É um registro interno: o app não mostra o histórico. A versão e a data da entrada mais recente são a versão do aplicativo e aparecem na tela *Sobre* (`window.VERSAO`, gerado por `build_site.py`). A ordem no arquivo não importa. O `atualizar_banco.py` também registra as versões no banco, na tabela `versoes`, que não é pública.
 
 ## Exportar as sugestões
 

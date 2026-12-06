@@ -1,11 +1,11 @@
-# Dicionário de Terminologia Arquivística (ver 0.6.9)
+# Dicionário de Terminologia Arquivística (ver 0.6.10)
 
 Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**, para celular (Android e iPhone) e computador. Reúne:
 
 - a **árvore de domínio** da Arquivologia (versão 0.4, 170 termos em 8 ramos), também em [planilha](arvore/Arvore_de_dominio_versao_0.4.xlsx);
 - o **dicionário em construção** (170 verbetes);
 - o **diagnóstico da terminologia nas resoluções do Conarq** (60 resoluções, 2.085 ocorrências, 1.491 termos);
-- uma **ficha de sugestão**, para propor termos, alterações e correções, e o **histórico de atualizações** do dicionário.
+- uma **ficha de sugestão**, para propor termos, alterações e correções à Câmara Técnica.
 
 ## Como usar
 
@@ -36,11 +36,10 @@ Os detalhes estão em [DOCUMENTACAO.md](DOCUMENTACAO.md#apps-para-android-e-ipho
 | Resoluções | as resoluções examinadas e os termos que cada uma define |
 | Ficha do termo | posição na árvore, verbete, situação no diagnóstico e todas as definições encontradas |
 | Sugerir | ficha de sugestão, com conferência da redação da definição |
-| Sugestões e atualizações | as sugestões recebidas, a situação de cada uma e o que mudou no dicionário |
 
 ## Como sugerir
 
-No app, toque em **Sugerir um termo** (no Início, na ficha de um termo ou depois de uma busca sem resultado). A ficha de sugestão confere a redação da definição pelos critérios da ISO 704 / ABNT NBR 13789 e envia a proposta direto ao banco de dados do dicionário, sem que seja preciso ter conta em algum serviço. A Câmara Técnica a analisa e registra a decisão, que aparece no próprio app, na lista de sugestões recebidas, junto com o histórico de atualizações. Se o banco não responder, o app oferece o envio pelas *Issues* deste repositório.
+No app, toque em **Sugerir um termo** (no Início, na ficha de um termo ou depois de uma busca sem resultado). A ficha de sugestão confere a redação da definição pelos critérios da ISO 704 / ABNT NBR 13789 e envia a proposta direto ao banco de dados do dicionário, sem que seja preciso ter conta em algum serviço. A Câmara Técnica a analisa e registra a decisão no banco. As sugestões e as decisões são de uso interno da Câmara e não aparecem no app. Se o banco não responder, o app oferece o envio pelas *Issues* deste repositório.
 
 O fluxo completo e os critérios terminológicos estão em [CONTRIBUINDO.md](CONTRIBUINDO.md).
 
@@ -66,7 +65,7 @@ os códigos foram reconstruídos e conferidos com a versão 0.1 e com a aba *Dic
 | `data/ocorrencias.json` | as definições literais das resoluções (carregadas sob demanda) |
 | `sw.js`, `manifest.webmanifest`, `icons/` | instalação na tela inicial e uso sem internet |
 | `fonte/` | modelo do app e scripts usados para gerar o site a partir das planilhas |
-| `fonte/atualizacoes.json` | histórico de atualizações mostrado no app |
+| `fonte/atualizacoes.json` | registro interno das versões; o app mostra só o número e a data da versão atual |
 | `fonte/notas_de_escopo.json` | notas de escopo, só para planilhas no formato anterior |
 | `fonte/equivalencias.json` | outras formas do nome dos verbetes, usadas nas resoluções |
 | `fonte/ajustes.json` | ajustes validados que ainda não estão na planilha: definições, árvore e encaminhamentos |
