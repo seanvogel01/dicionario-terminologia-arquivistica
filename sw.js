@@ -1,4 +1,4 @@
-const CACHE='conarq-9c1b3ed853';
+const CACHE='conarq-7db3ed1521';
 const PRE=['./','index.html','data/ocorrencias.json','manifest.webmanifest',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png','icons/favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()));});
@@ -6,7 +6,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET') return;
   const u=new URL(r.url);
-  // só o próprio site e as fontes ficam guardados; a lista de sugestões (api.github.com) é sempre buscada na rede
+  // só o próprio site e as fontes ficam guardados; o banco de dados e o GitHub são sempre consultados na rede
   if(u.origin!==location.origin && !/(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return;
   if(r.mode==='navigate'){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put('index.html',cp));return res;})

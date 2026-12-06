@@ -1,5 +1,16 @@
 [
   {
+    "data": "2026-12-06",
+    "versao": "0.6.9",
+    "titulo": "Banco de dados próprio e sugestões sem conta no GitHub",
+    "itens": [
+      "O dicionário passa a ter um banco de dados próprio, que guarda os verbetes, a árvore de domínio, o diagnóstico das resoluções, as versões publicadas e o histórico de mudanças de cada verbete.",
+      "As sugestões vão direto para o banco, sem que seja preciso ter conta em algum serviço. Cada sugestão recebe um número, e a decisão da Câmara Técnica, com a justificativa, aparece na lista de sugestões recebidas.",
+      "Na ficha de sugestão, o e-mail é opcional e nunca é publicado, e quem sugere escolhe se o nome aparece na lista pública. A tela Sobre explica o uso dos dados pessoais."
+    ],
+    "sugestoes": []
+  },
+  {
     "data": "2026-12-05",
     "versao": "0.6.8",
     "titulo": "Gerenciamento eletrônico de documentos no ramo 5 e diagnóstico concluído",

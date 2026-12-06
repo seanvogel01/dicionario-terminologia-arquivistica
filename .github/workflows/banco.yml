@@ -1,0 +1,25 @@
+# Mantém ativo o banco de dados do dicionário.
+# No plano gratuito do Supabase, o projeto que fica um tempo sem uso é pausado, e o app deixa de receber
+# sugestões. Uma vez por semana, esta tarefa faz uma leitura pública no banco, com a chave pública que já
+# está no site. Não grava nada no banco nem no repositório.
+# Também pode ser iniciada à mão: aba Actions › Banco › Run workflow.
+name: Banco
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"   # segundas-feiras, 8h17 (horário de Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  manter-ativo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leitura no banco
+        run: |
+          URL=$(python3 -c "import json; print(json.load(open('fonte/banco/projeto.json'))['url'])")
+          CHAVE=$(python3 -c "import json; print(json.load(open('fonte/banco/projeto.json'))['chave_publica'])")
+          curl -sf -H "apikey: $CHAVE" "$URL/rest/v1/ramos?select=n&limit=1"

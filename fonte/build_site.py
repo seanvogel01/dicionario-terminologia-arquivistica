@@ -10,6 +10,11 @@ core = open(os.path.join(F, 'core.js'), encoding='utf-8').read().replace('</', '
 atual = json.load(open(os.path.join(F, 'atualizacoes.json'), encoding='utf-8'))
 atual.sort(key=lambda u: u['data'], reverse=True)
 extra = 'window.REPO=%s;window.ATUAL=%s;' % (json.dumps(REPO), json.dumps(atual, ensure_ascii=False).replace('</', '<\\/'))
+# banco de dados do dicionário (fonte/banco/projeto.json): endereço e chave pública, que podem ficar no site
+_banco = os.path.join(F, 'banco', 'projeto.json')
+if os.path.exists(_banco):
+    _p = json.load(open(_banco, encoding='utf-8'))
+    extra += 'window.BANCO=%s;' % json.dumps({'url': _p['url'], 'chave': _p['chave_publica']})
 tpl = tpl.replace('__CORE__', extra + '\n' + core, 1)
 cut = tpl.index('<header class="topbar"')
 head, body = tpl[:cut], tpl[cut:]
@@ -73,7 +78,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET') return;
   const u=new URL(r.url);
-  // só o próprio site e as fontes ficam guardados; a lista de sugestões (api.github.com) é sempre buscada na rede
+  // só o próprio site e as fontes ficam guardados; o banco de dados e o GitHub são sempre consultados na rede
   if(u.origin!==location.origin && !/(^|\\.)fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname)) return;
   if(r.mode==='navigate'){
     e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put('index.html',cp));return res;})

@@ -1,4 +1,4 @@
-# Dicionário de Terminologia Arquivística (ver 0.6.8)
+# Dicionário de Terminologia Arquivística (ver 0.6.9)
 
 Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**, para celular (Android e iPhone) e computador. Reúne:
 
@@ -40,7 +40,7 @@ Os detalhes estão em [DOCUMENTACAO.md](DOCUMENTACAO.md#apps-para-android-e-ipho
 
 ## Como sugerir
 
-No app, toque em **Sugerir um termo** (no Início, na ficha de um termo ou depois de uma busca sem resultado). A ficha de sugestão confere a redação da definição pelos critérios da ISO 704 / ABNT NBR 13789 e envia a proposta às *Issues* deste repositório, onde a Câmara Técnica a analisa. As sugestões recebidas e o histórico de atualizações aparecem no próprio app.
+No app, toque em **Sugerir um termo** (no Início, na ficha de um termo ou depois de uma busca sem resultado). A ficha de sugestão confere a redação da definição pelos critérios da ISO 704 / ABNT NBR 13789 e envia a proposta direto ao banco de dados do dicionário, sem que seja preciso ter conta em algum serviço. A Câmara Técnica a analisa e registra a decisão, que aparece no próprio app, na lista de sugestões recebidas, junto com o histórico de atualizações. Se o banco não responder, o app oferece o envio pelas *Issues* deste repositório.
 
 O fluxo completo e os critérios terminológicos estão em [CONTRIBUINDO.md](CONTRIBUINDO.md).
 
@@ -74,6 +74,8 @@ os códigos foram reconstruídos e conferidos com a versão 0.1 e com a aba *Dic
 | `ios/` | app para iPhone, em Swift |
 | `.github/workflows/apps.yml` | compila os dois apps a cada atualização |
 | `fonte/exportar_sugestoes.py` | exporta as sugestões incorporadas para colar na planilha |
+| `fonte/banco/` | banco de dados do dicionário: esquema, carga a partir das planilhas e guia ([LEIA-ME](fonte/banco/LEIA-ME.md)) |
+| `.github/workflows/banco.yml` | leitura semanal que mantém o banco ativo |
 | `arvore/` | a árvore de domínio em planilha (versão 0.4; a 0.3 fica para consulta), gerada por `fonte/exportar_arvore.py` |
 | `.github/ISSUE_TEMPLATE/` | modelos de sugestão para quem chega direto pelo GitHub |
 
@@ -82,8 +84,9 @@ Para regenerar o site:
 1. `python3 fonte/extract.py <planilha de seleção e árvore>.xlsx <planilha de diagnóstico>.xlsx` (lê as planilhas e grava `fonte/dados.json`)
 2. `python3 fonte/build_data.py` (gera `fonte/core.js` e `data/ocorrencias.json`)
 3. `python3 fonte/build_site.py` (monta `index.html`, `sw.js` e `manifest.webmanifest`)
+4. `python3 fonte/banco/atualizar_banco.py` (leva ao banco de dados o que foi publicado e registra no histórico o que mudou em cada verbete)
 
-Os passos 1 e 2 só são necessários quando as planilhas mudam; para mudanças na aparência basta o passo 3.
+Os passos 1, 2 e 4 só são necessários quando as planilhas mudam; para mudanças na aparência basta o passo 3.
 
 Os detalhes estão em [DOCUMENTACAO.md](DOCUMENTACAO.md).
 

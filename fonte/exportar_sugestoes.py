@@ -1,8 +1,12 @@
-"""Exporta as sugestões recebidas (Issues do GitHub) para um CSV com as colunas da Plan1.
+"""Exporta as sugestões recebidas para um CSV com as colunas da Plan1.
+
+As sugestões vêm do banco de dados do dicionário (fonte/banco), quando ele está configurado; senão, das
+Issues do GitHub. Do banco, a planilha traz também o e-mail de quem sugeriu: não publique o arquivo.
 
 Uso:
-    python3 fonte/exportar_sugestoes.py                  # só as incorporadas (fechadas como concluídas)
+    python3 fonte/exportar_sugestoes.py                  # só as incorporadas
     python3 fonte/exportar_sugestoes.py --todas          # inclui as que estão em análise
+    python3 fonte/exportar_sugestoes.py --github         # lê do GitHub mesmo com o banco configurado
     python3 fonte/exportar_sugestoes.py --saida x.csv    # escolhe o nome do arquivo
     python3 fonte/exportar_sugestoes.py --arquivo i.json # lê as Issues de um arquivo, sem usar a internet
 """
@@ -19,7 +23,7 @@ COLUNAS = ['Termo', 'Proposta de definição', 'Fonte', 'Classificação', 'Outr
            'Indicativo de gramática', 'Termo em outras línguas', 'Termo desaconselhado', 'Termo superordenado', 'Ramo',
            'Tipo de sugestão', 'Campo alterado', 'Como deve ficar', 'O que está errado', 'Tipo de mudança',
            'Termo relacionado', 'Justificativa', 'Proponente', 'Instituição', 'Situação', 'Nº', 'Data', 'Link',
-           'Texto (sugestões feitas direto no GitHub)']
+           'Texto (sugestões feitas direto no GitHub)', 'E-mail', 'Decisão da Câmara Técnica']
 
 
 def baixar():
@@ -69,15 +73,44 @@ def linha(i):
     }
 
 
+def linha_banco(r):
+    """Uma sugestão do banco de dados, no mesmo formato das que vêm do GitHub."""
+    d = r.get('dados') or {}
+    i = {'title': '[%s] %s' % (TIPO.get(r['tipo'], r['tipo']), r['termo']), 'number': r['id'],
+         'created_at': r['criada_em'], 'html_url': '', 'state': 'closed',
+         'body': '<!-- dados: %s -->' % json.dumps(dict(d, tipo=r['tipo'], termo=r['termo'], nome=r['nome'], inst=r['instituicao']), ensure_ascii=False)}
+    out = linha(i)
+    out['Situação'] = r['situacao']
+    out['Link'] = 'https://github.com/%s/issues/%s' % (REPO, r['github']) if r.get('github') else ''
+    out['E-mail'] = r.get('email', '')
+    out['Decisão da Câmara Técnica'] = r.get('decisao', '')
+    return out
+
+
+def do_banco():
+    import os, sys
+    aqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'banco')
+    if not os.path.exists(os.path.join(aqui, 'projeto.json')):
+        return None
+    sys.path.insert(0, aqui)
+    from atualizar_banco import consulta
+    r = consulta("select coalesce(json_agg(s order by s.id), '[]') as lista from sugestoes s where not oculta")
+    return [linha_banco(x) for x in r[0]['lista']]
+
+
 def main():
     ap = argparse.ArgumentParser(description='Exporta as sugestões do dicionário para CSV.')
     ap.add_argument('--todas', action='store_true', help='inclui também as sugestões em análise')
     ap.add_argument('--saida', default='sugestoes.csv', help='arquivo de saída (padrão: sugestoes.csv)')
     ap.add_argument('--arquivo', help='lê as Issues de um arquivo JSON em vez de consultar o GitHub')
+    ap.add_argument('--github', action='store_true', help='lê do GitHub mesmo com o banco configurado')
     a = ap.parse_args()
-    itens = json.load(open(a.arquivo, encoding='utf-8')) if a.arquivo else baixar()
-    itens = [i for i in itens if 'pull_request' not in i]
-    linhas = [linha(i) for i in itens]
+    linhas = None if (a.arquivo or a.github) else do_banco()
+    if linhas is None:
+        itens = json.load(open(a.arquivo, encoding='utf-8')) if a.arquivo else baixar()
+        itens = [i for i in itens if 'pull_request' not in i]
+        linhas = [linha(i) for i in itens]
+    itens = linhas
     if not a.todas:
         linhas = [l for l in linhas if l['Situação'] == 'Incorporada']
     linhas.sort(key=lambda l: l['Nº'] or 0)

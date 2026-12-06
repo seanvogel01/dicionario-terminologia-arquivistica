@@ -4,7 +4,7 @@ Este documento descreve como o aplicativo é construído, de onde vêm os dados 
 
 ## Visão geral
 
-O aplicativo é um site estático, publicado pelo GitHub Pages a partir da raiz do ramo `main`. Os apps de Android (Kotlin) e de iPhone (Swift) levam esse mesmo site dentro deles. Não há servidor nem banco de dados: os dados ficam embutidos na própria página e as sugestões dos usuários são registradas como *Issues* deste repositório.
+O aplicativo é um site estático, publicado pelo GitHub Pages a partir da raiz do ramo `main`. Os apps de Android (Kotlin) e de iPhone (Swift) levam esse mesmo site dentro deles. Os dados ficam embutidos na própria página, que funciona sem internet. As sugestões dos usuários vão para o banco de dados do dicionário (PostgreSQL, hoje no plano gratuito do Supabase), que também guarda o dicionário, as versões e o histórico de cada verbete; veja [fonte/banco/LEIA-ME.md](fonte/banco/LEIA-ME.md). Sem o banco configurado, as sugestões são registradas como *Issues* deste repositório.
 
 ```
 planilhas (.xlsx)  →  extract.py  →  fonte/dados.json  →  build_data.py  →  fonte/core.js
@@ -222,10 +222,10 @@ A ficha de sugestão espelha as colunas da `Plan1` e a estrutura de verbete da I
 - **Conferência da definição** (`conferir`): aplica à definição digitada os critérios formais da ISO 704 / ABNT NBR 13789, que são os mesmos cinco indicadores do diagnóstico, mais um aviso de tamanho. São avisos; não impedem o envio. O resultado segue junto com a sugestão.
 - **Aviso de termo existente** (`avisoTermo`): compara o termo com os verbetes, com os termos das resoluções e com a árvore.
 - **Rascunho:** o que a pessoa escreve fica guardado no próprio aparelho (`localStorage`, chave `dta-sugestao`) até ela limpar a ficha.
-- **Envio** (`montarSugestao`): o app monta um título padronizado (`[Novo termo] acervo`) e um texto, e abre a página de nova *Issue* do GitHub com os dois já preenchidos. Se o texto for longo demais para caber no endereço, o app pede para copiar e colar.
+- **Envio** (`enviarSugestao`): com o banco configurado (`window.BANCO`, gerado por `build_site.py` a partir de `fonte/banco/projeto.json`), o app chama a função `enviar_sugestao` do banco com a chave pública e mostra o número recebido. A ficha tem um campo-armadilha invisível contra robôs. Se o banco não responder, ou sem banco configurado, o app monta um título padronizado (`[Novo termo] acervo`) e um texto e abre a página de nova *Issue* do GitHub com os dois já preenchidos (`montarSugestao`). O e-mail nunca vai para o texto do GitHub, e o nome só vai se a pessoa autorizar.
 - **Bloco de dados:** no fim do texto vai um comentário invisível, `<!-- dados: {...} -->`, com os campos da ficha em JSON. É dele que o `exportar_sugestoes.py` lê os campos, sem depender da formatação do texto.
 
-A tela *Sugestões recebidas* consulta a lista pública de *Issues* (`api.github.com`), sem precisar de conta. A situação mostrada vem do próprio GitHub: aberta = em análise; fechada como concluída = incorporada; fechada como não planejada = não acolhida. O tipo é lido do começo do título.
+A tela *Sugestões recebidas* lê a visão `sugestoes_publicas` do banco (sem e-mail, sem as ocultas e com o nome só de quem autorizou), mostrando a situação e a justificativa da decisão. Sem banco configurado, consulta a lista pública de *Issues* (`api.github.com`), sem precisar de conta. A situação mostrada vem do próprio GitHub: aberta = em análise; fechada como concluída = incorporada; fechada como não planejada = não acolhida. O tipo é lido do começo do título.
 
 O endereço do repositório que recebe as sugestões está em `REPO`, no começo de `fonte/build_site.py` e de `fonte/exportar_sugestoes.py`. Se o repositório mudar de nome ou de dono, altere nos dois.
 

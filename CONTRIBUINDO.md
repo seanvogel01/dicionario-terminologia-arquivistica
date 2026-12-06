@@ -4,11 +4,11 @@ O Dicionário de Terminologia Arquivística é mantido pela **Câmara Técnica d
 
 ## Como sugerir
 
-**Pelo aplicativo (recomendado).** Abra https://seanvogel01.github.io/dicionario-terminologia-arquivistica/#sugerir, preencha a ficha de sugestão e toque em *Abrir no GitHub para enviar*. A ficha confere a redação da definição enquanto você escreve e envia tudo já preenchido.
+**Pelo aplicativo (recomendado).** Abra https://seanvogel01.github.io/dicionario-terminologia-arquivistica/#sugerir, preencha a ficha de sugestão e toque em *Enviar sugestão*. A ficha confere a redação da definição enquanto você escreve. Não é preciso ter conta em nenhum serviço. A sugestão recebe um número e aparece na lista pública de sugestões recebidas.
 
-**Direto pelo GitHub.** Em *Issues › New issue*, escolha um dos quatro modelos: novo termo, alteração de verbete, árvore e relações, ou correção.
+Na lista pública aparecem o termo, o texto da sugestão, a situação e a decisão da Câmara Técnica. O nome e a instituição só aparecem se você autorizar na ficha. O e-mail é opcional e nunca é publicado: serve só para a Câmara Técnica responder.
 
-Nos dois casos é preciso ter uma conta no GitHub (gratuita). As sugestões são públicas.
+**Direto pelo GitHub.** Em *Issues › New issue*, escolha um dos quatro modelos: novo termo, alteração de verbete, árvore e relações, ou correção. É preciso ter uma conta no GitHub (gratuita), e a sugestão fica pública com o seu usuário. O app também oferece esse caminho quando o banco de dados não responde.
 
 ## Critérios terminológicos
 
@@ -39,17 +39,23 @@ Cada verbete registra: termo; definição; fonte; classificação; outras denomi
 
 ## Como a sugestão é analisada
 
-1. **Recebimento.** A sugestão chega como uma *Issue* e aparece no aplicativo como **Em análise**.
-2. **Triagem.** Confere-se se o termo já existe, se a fonte foi indicada e se a definição atende aos critérios formais. Se faltar algo, pede-se complemento nos comentários.
-3. **Deliberação.** A Câmara Técnica decide se acolhe, ajusta ou não acolhe a sugestão, e registra a decisão nos comentários.
+1. **Recebimento.** A sugestão chega ao banco de dados do dicionário e aparece no aplicativo como **Em análise**.
+2. **Triagem.** Confere-se se o termo já existe, se a fonte foi indicada e se a definição atende aos critérios formais. Se faltar algo e a pessoa tiver deixado e-mail, pede-se complemento por e-mail.
+3. **Deliberação.** A Câmara Técnica decide se acolhe, ajusta ou não acolhe a sugestão, e registra a decisão e a justificativa no banco. A justificativa aparece no aplicativo.
 4. **Planilha.** A sugestão acolhida é lançada na planilha de seleção de termos, que continua sendo a fonte oficial do dicionário.
 5. **Publicação.** O site é regenerado a partir das planilhas e a mudança é anotada em `fonte/atualizacoes.json`.
 
 ## Para quem administra
 
-### Encerrar uma sugestão
+### Registrar a decisão
 
-A situação mostrada no aplicativo vem da forma como a *Issue* é fechada:
+No painel do banco de dados (Supabase), em *Table Editor › sugestoes*, preencha na linha da sugestão a **situacao** (Em análise, Incorporada, Não acolhida ou Duplicada), a **decisao** (justificativa, que é pública), o **verbete** e, quando incorporada, a **versao** do app. Marque **oculta** para spam ou conteúdo impróprio. O passo a passo está em [fonte/banco/LEIA-ME.md](fonte/banco/LEIA-ME.md).
+
+Marque como *Incorporada* só depois que a mudança estiver publicada no site.
+
+### Sugestões que chegarem pelo GitHub
+
+A situação de uma sugestão feita direto no GitHub vem da forma como a *Issue* é fechada. Para levá-la ao banco, veja a seção correspondente do [guia do banco](fonte/banco/LEIA-ME.md).
 
 | No GitHub | No aplicativo |
 |---|---|
@@ -68,7 +74,7 @@ O aplicativo lê o tipo da sugestão no começo do título: `[Novo termo]`, `[Al
 python3 fonte/exportar_sugestoes.py
 ```
 
-O script baixa as sugestões incorporadas e grava `sugestoes.csv`, com as mesmas colunas da aba *Plan1* (termo, proposta de definição, fonte, classificação, outras denominações, nota de escopo, gramática, outras línguas), para copiar e colar na planilha. Com `--todas` ele inclui também as sugestões em análise.
+O script lê as sugestões incorporadas do banco de dados e grava `sugestoes.csv`, com as mesmas colunas da aba *Plan1* (termo, proposta de definição, fonte, classificação, outras denominações, nota de escopo, gramática, outras línguas), para copiar e colar na planilha. Com `--todas` ele inclui também as sugestões em análise. O arquivo traz o e-mail de quem sugeriu: não publique.
 
 ### Publicar uma atualização
 
@@ -84,5 +90,5 @@ O script baixa as sugestões incorporadas e grava `sugestoes.csv`, com as mesmas
    }
    ```
 
-3. Regenere o site com os três comandos descritos no `README.md` e envie as mudanças ao repositório.
-4. Feche as sugestões atendidas como *completed*.
+3. Regenere o site e atualize o banco com os comandos descritos no `README.md`, e envie as mudanças ao repositório.
+4. Marque as sugestões atendidas como *Incorporada*, com a versão.

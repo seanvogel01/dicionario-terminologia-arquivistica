@@ -1,0 +1,6 @@
+{
+  "_leia": "Endereço e chave pública do banco (Supabase). A chave pública pode ficar no site: ela só dá acesso ao que as regras do banco liberam (leitura do que é publicado e envio de sugestões). O token de acesso e a chave secreta nunca ficam aqui.",
+  "ref": "qasfuyutkttobfsarzvy",
+  "url": "https://qasfuyutkttobfsarzvy.supabase.co",
+  "chave_publica": "sb_publishable_4Oucw-xrYOP62cIJNUrpSw_xBTxRHvs"
+}
