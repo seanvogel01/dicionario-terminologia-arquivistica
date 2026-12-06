@@ -190,11 +190,11 @@ Um só arquivo, com três partes: o CSS, a estrutura mínima da página (barra s
 
 ### Aparência
 
-- As cores são variáveis CSS definidas em `:root`, com um segundo conjunto para o tema escuro (seguindo a preferência do aparelho). A paleta parte das cores usadas hoje nos sites do Arquivo Nacional e do Conarq: azul-marinho (`--brand`), comum aos dois; azul vivo (`--brand-2`) e ouro (`--hi`), do Conarq; verde-limão (`--lime`) e vinho (`--wine`), do Arquivo Nacional. Nada é quadrado: os números dos ramos, os ícones, os pontos das etiquetas e os botões de letra são círculos, e as formas decorativas da abertura, das fichas e dos verbetes são arcos de círculo (regras no fim do bloco de estilos, em "formas arredondadas"). O app não usa os logotipos das instituições.
+- As cores são variáveis CSS definidas em `:root`, com um segundo conjunto para o tema escuro (seguindo a preferência do aparelho). A paleta é a "Noite e coral": anil profundo (`--brand`), coral (`--brand-2`), laranja-dourado (`--hi`), violeta (`--wine`) e turquesa (`--lime`), com contraste de texto de pelo menos 4,5:1 nos dois temas. As cores dos 8 ramos (`--r1` a `--r8`) são próprias e identificam o ramo de cada termo. Nada é quadrado: os números dos ramos, os ícones, os pontos das etiquetas e os botões de letra são círculos, e as formas decorativas da abertura, das fichas e dos verbetes são arcos de círculo (regras no fim do bloco de estilos, em "formas arredondadas"). O app não usa os logotipos das instituições.
 - `--r1` a `--r8` são as cores dos oito ramos; `--s-nuc` e `--s-afi`, as dos anéis nuclear e afim nos gráficos.
 - Duas famílias de letra: Lora, com serifa (títulos, termos, definições e números), e Nunito Sans (interface).
 - As telas entram com uma animação curta ao navegar, e os botões respondem ao toque. Quem pede menos movimento nas configurações do aparelho não vê as animações.
-- O botão flutuante **Sugerir** aparece nas cinco telas principais e abre a ficha de sugestão.
+- O botão **Sugerir** fica no topo de todas as telas, ao lado da busca. Na ficha de um termo, abre a sugestão de alteração daquele termo; na ficha de uma resolução, uma correção. O **Sobre** fica no fim do Início. No computador, o menu lateral traz as cinco telas e, abaixo, Buscar, Sugerir e Sobre.
 - No celular, a navegação fica na barra inferior; em telas largas, vira uma barra lateral.
 
 ### Telas
@@ -274,7 +274,7 @@ iPhone: abra `ios/Terminologia.xcodeproj` no Xcode (em um Mac) e escolha *Produc
 - O identificador `io.github.seanvogelcloud.terminologia` pode ser trocado antes da primeira publicação (por exemplo, por um do domínio da instituição). Depois de publicado, não muda mais.
 - A versão dos apps acompanha a do `fonte/atualizacoes.json`. A cada versão nova, mude `versionName` e aumente `versionCode` (Android, em `app/build.gradle.kts`) e mude *Version* e aumente *Build* (iPhone, no Xcode; no arquivo do projeto são `MARKETING_VERSION` e `CURRENT_PROJECT_VERSION`).
 
-Os ícones dos dois apps são gerados pelo mesmo `python3 fonte/make_icons.py icons`. O ícone é o monograma DTA (Dicionário de Terminologia Arquivística), em branco e ouro sobre azul-marinho; as letras são da fonte Lora, e os contornos estão guardados no próprio script. O nome mostrado ao salvar o app está em `fonte/build_site.py` (site), em `android/app/src/main/res/values/strings.xml` e, no iPhone, em *Display Name* do projeto.
+Os ícones dos dois apps são gerados pelo mesmo `python3 fonte/make_icons.py icons`. O ícone é o monograma DTA (Dicionário de Terminologia Arquivística), em branco e laranja-dourado sobre anil; as letras são da fonte Lora, e os contornos estão guardados no próprio script. O nome mostrado ao salvar o app está em `fonte/build_site.py` (site), em `android/app/src/main/res/values/strings.xml` e, no iPhone, em *Display Name* do projeto.
 
 ## Exportar a árvore
 

@@ -8,7 +8,7 @@ em unidades da fonte (1000 por quadratim, altura da maiúscula = 700), para o sc
 from PIL import Image, ImageDraw
 import os, sys
 out = sys.argv[1]
-OURO = (246, 185, 59); MARINHO = (10, 27, 77); BRANCO = (255, 255, 255)
+OURO = (255, 181, 71); MARINHO = (27, 20, 70); BRANCO = (255, 255, 255)   # anil e ouro da paleta "Noite e coral"
 ALTURA = 700                                    # altura da maiúscula, em unidades da fonte
 # letra: (avanço, [contornos]); o primeiro contorno é o de fora, os demais são os vazados
 LETRAS = {

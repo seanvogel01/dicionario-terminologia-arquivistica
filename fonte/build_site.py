@@ -29,8 +29,8 @@ page = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Aplicativo da Câmara Técnica de Terminologia Arquivística: árvore de domínio, dicionário em construção e diagnóstico da terminologia nas resoluções do Conarq.">
-<meta name="theme-color" content="#0a1b4d" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1642" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#1b1446" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120d33" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -58,7 +58,7 @@ manifest = {
   "name": "Dicionário de Terminologia Arquivística", "short_name": "Dicionário de Terminologia Arquivística",
   "description": "Aplicativo da Câmara Técnica de Terminologia Arquivística: árvore de domínio, dicionário em construção e diagnóstico da terminologia nas resoluções do Conarq.",
   "lang": "pt-BR", "start_url": "./", "scope": "./", "display": "standalone",
-  "background_color": "#0a1b4d", "theme_color": "#0a1b4d",
+  "background_color": "#1b1446", "theme_color": "#1b1446",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},

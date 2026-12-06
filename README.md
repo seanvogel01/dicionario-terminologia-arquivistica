@@ -1,4 +1,4 @@
-# Dicionário de Terminologia Arquivística (ver 0.6.10)
+# Dicionário de Terminologia Arquivística (ver 0.6.11)
 
 Aplicativo desenvolvido pela **Câmara Técnica de Terminologia Arquivística**, para celular (Android e iPhone) e computador. Reúne:
 

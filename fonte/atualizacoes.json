@@ -1,6 +1,18 @@
 [
   {
     "data": "2026-12-06",
+    "versao": "0.6.11",
+    "titulo": "Navegação mais direta e novas cores",
+    "itens": [
+      "O botão Sugerir sai de cima do conteúdo e fica fixo no topo; na ficha de um termo, ele abre a sugestão de alteração daquele termo.",
+      "O topo fica mais limpo, o Sobre passa ao fim do Início, e as letras do dicionário e os filtros de termos deixam de sair da tela.",
+      "No computador, o menu lateral ganha Buscar, Sugerir e Sobre.",
+      "Novas cores: anil, coral, laranja e violeta, nos temas claro e escuro, e ícone em anil."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-06",
     "versao": "0.6.10",
     "titulo": "Sugestões de uso interno da Câmara Técnica",
     "itens": [

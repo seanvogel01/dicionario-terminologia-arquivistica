@@ -7,13 +7,13 @@
    blocos de cor no início, navegação inferior e botão flutuante de sugestão. Nada é quadrado: as formas são
    arredondadas ou circulares (regras no fim deste bloco). */
 :root{
-  --bg:#f6f3ec; --surface:#ffffff; --surface-2:#f4f0e7; --ink:#0c1736; --ink-2:#36415f; --muted:#5d6885;
-  --line:#e7e1d4; --line-2:#cfc7b5;
-  --brand:#0a1b4d; --brand-2:#1f5fbf; --brand-3:#122a6b; --on-brand:#ffffff; --on-brand-2:#b9c8ec; --link:#1b57b3; --sel:#e2ebfb;
-  --hi:#f6b93b; --hi-soft:#fdf1d2; --hi-ink:#4a3400;
-  --lime:#cfea03; --lime-ink:#0a1b4d; --wine:#802a46; --wine-soft:#f6e3ea;
-  --focus:#1f5fbf;
-  --s-nuc:#1f5fbf; --s-afi:#c48300;
+  --bg:#f6f2f4; --surface:#ffffff; --surface-2:#efe8ec; --ink:#171236; --ink-2:#3b3560; --muted:#615a82;
+  --line:#e9dfe5; --line-2:#d3c6ce;
+  --brand:#1b1446; --brand-2:#d43742; --brand-3:#3a2a8c; --on-brand:#ffffff; --on-brand-2:#cbc5ea; --link:#c22c3a; --sel:#fbe3e5;
+  --hi:#ffb547; --hi-soft:#ffefd6; --hi-ink:#4a2e00;
+  --lime:#3ee0c5; --lime-ink:#1b1446; --wine:#6b3fd1; --wine-soft:#ece4fb;
+  --focus:#d43742;
+  --s-nuc:#3a2a8c; --s-afi:#c48300;
   --r1:#cf3f4f; --r2:#2e6fd0; --r3:#1f8a5a; --r4:#7d4fc9; --r5:#c8641a; --r6:#0583a0; --r7:#a88400; --r8:#c2418a; --rX:#7a849c;
   --ok:#17704a; --ok-soft:#ddf1e6; --warn:#8a5a00; --warn-soft:#fbefd2; --crit:#a83232; --crit-soft:#fae3e1;
   --ff-ui:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
@@ -21,29 +21,29 @@
   --ff-read:"Lora","Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif;
   --ff-type:"Nunito Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
   --r:18px; --nav-h:66px;
-  --shadow:0 1px 2px rgba(10,27,77,.05),0 6px 18px rgba(10,27,77,.07);
-  --shadow-2:0 8px 26px rgba(10,27,77,.22);
+  --shadow:0 1px 2px rgba(27,20,70,.05),0 6px 18px rgba(27,20,70,.08);
+  --shadow-2:0 8px 26px rgba(27,20,70,.24);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#070d22; --surface:#111a3a; --surface-2:#18234a; --ink:#eaeefa; --ink-2:#bcc6e0; --muted:#8e9aba;
-  --line:#1f2b55; --line-2:#31407a;
-  --brand:#0b1642; --brand-2:#2b6fd6; --brand-3:#132a6a; --on-brand:#f1f4fc; --on-brand-2:#a9b9e2; --link:#86b4ff; --sel:#1a2c5e;
-  --hi:#f6b93b; --hi-soft:#3a2e10; --hi-ink:#ffd98a;
-  --lime:#cfea03; --lime-ink:#0a1b4d; --wine:#a23a5d; --wine-soft:#3a1826;
-  --focus:#cfea03;
-  --s-nuc:#4d8ae6; --s-afi:#c58716;
+  --bg:#0d0a24; --surface:#17123a; --surface-2:#211a4d; --ink:#eeeaf8; --ink-2:#c6c0e0; --muted:#9a92bd;
+  --line:#2a2258; --line-2:#3d3378;
+  --brand:#120d33; --brand-2:#d93d48; --brand-3:#3a2a8c; --on-brand:#f4f2fc; --on-brand-2:#c3bce8; --link:#ff8a92; --sel:#3a1f3a;
+  --hi:#ffb547; --hi-soft:#3d2a10; --hi-ink:#ffd59a;
+  --lime:#3ee0c5; --lime-ink:#120d33; --wine:#7b52e0; --wine-soft:#2a1a45;
+  --focus:#3ee0c5;
+  --s-nuc:#8b7cf0; --s-afi:#c58716;
   --r1:#e0606c; --r2:#4a86e0; --r3:#2f9f6c; --r4:#9474e0; --r5:#d9732a; --r6:#1a98b4; --r7:#a8860a; --r8:#d45e9e; --rX:#7f8aa8;
   --ok:#76d0a2; --ok-soft:#12291f; --warn:#e8bd62; --warn-soft:#2e2512; --crit:#f08b84; --crit-soft:#351b1c;
   --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-2:0 8px 26px rgba(0,0,0,.5); color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#070d22; --surface:#111a3a; --surface-2:#18234a; --ink:#eaeefa; --ink-2:#bcc6e0; --muted:#8e9aba;
-  --line:#1f2b55; --line-2:#31407a;
-  --brand:#0b1642; --brand-2:#2b6fd6; --brand-3:#132a6a; --on-brand:#f1f4fc; --on-brand-2:#a9b9e2; --link:#86b4ff; --sel:#1a2c5e;
-  --hi:#f6b93b; --hi-soft:#3a2e10; --hi-ink:#ffd98a;
-  --lime:#cfea03; --lime-ink:#0a1b4d; --wine:#a23a5d; --wine-soft:#3a1826;
-  --focus:#cfea03;
-  --s-nuc:#4d8ae6; --s-afi:#c58716;
+  --bg:#0d0a24; --surface:#17123a; --surface-2:#211a4d; --ink:#eeeaf8; --ink-2:#c6c0e0; --muted:#9a92bd;
+  --line:#2a2258; --line-2:#3d3378;
+  --brand:#120d33; --brand-2:#d93d48; --brand-3:#3a2a8c; --on-brand:#f4f2fc; --on-brand-2:#c3bce8; --link:#ff8a92; --sel:#3a1f3a;
+  --hi:#ffb547; --hi-soft:#3d2a10; --hi-ink:#ffd59a;
+  --lime:#3ee0c5; --lime-ink:#120d33; --wine:#7b52e0; --wine-soft:#2a1a45;
+  --focus:#3ee0c5;
+  --s-nuc:#8b7cf0; --s-afi:#c58716;
   --r1:#e0606c; --r2:#4a86e0; --r3:#2f9f6c; --r4:#9474e0; --r5:#d9732a; --r6:#1a98b4; --r7:#a8860a; --r8:#d45e9e; --rX:#7f8aa8;
   --ok:#76d0a2; --ok-soft:#12291f; --warn:#e8bd62; --warn-soft:#2e2512; --crit:#f08b84; --crit-soft:#351b1c;
   --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-2:0 8px 26px rgba(0,0,0,.5); color-scheme:dark;
@@ -100,7 +100,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
 
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:20px 0;max-width:860px;margin:0 auto}
-main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 86px)}
+main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 28px)}
 
 /* entrada das telas: só ao navegar, nunca ao abrir ou fechar um item */
 @keyframes sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -116,7 +116,7 @@ main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 86px)}
 
 /* ---------- abas ---------- */
 .tabbar{position:fixed;bottom:0;left:0;right:0;z-index:35;background:var(--surface);border-radius:22px 22px 0 0;
-  box-shadow:0 -4px 22px rgba(10,27,77,.1);
+  box-shadow:0 -4px 22px rgba(27,20,70,.1);
   padding-bottom:env(safe-area-inset-bottom,0px);
   padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px));display:flex}
 .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 8px;
@@ -127,7 +127,16 @@ main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 86px)}
 .tabbar button[aria-current="page"] .pill{background:var(--brand-2);color:#fff;transform:translateY(-2px);box-shadow:0 6px 14px color-mix(in srgb,var(--brand-2) 40%,transparent)}
 .side-brand{display:none;align-items:center;gap:10px;padding:4px 4px 22px;font-family:var(--ff-d);font-weight:700;font-size:15px;line-height:1.15}
 .tabbar span.lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-/* botão flutuante de sugestão */
+/* topo: busca e sugerir */
+.tb-tools{display:flex;align-items:center;gap:4px;flex:none}
+.tb-sug{display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 11px;border-radius:999px;background:var(--hi);color:#1c1300;
+  font-family:var(--ff-ui);font-weight:800;font-size:14px;flex:none}
+.tb-sug svg{width:18px;height:18px}
+.tb-sug:hover{filter:brightness(1.05)}
+.tb-sug:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.side-extra{display:none}
+.sobre-link .rnum svg{width:20px;height:20px}
+/* botão flutuante de sugestão (fora de uso) */
 .fab{position:fixed;z-index:34;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 16px);
   height:56px;padding:0 20px 0 16px;border-radius:999px;background:var(--hi);color:#1c1300;font-family:var(--ff-d);font-weight:700;font-size:15px;
   display:flex;align-items:center;gap:8px;box-shadow:var(--shadow-2);animation:surge .3s cubic-bezier(.2,.75,.25,1.3) both}
@@ -151,6 +160,9 @@ main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 86px)}
   .ramos{grid-template-columns:repeat(4,1fr)}
   .hero{border-radius:0 0 0 28px}
   .fab{bottom:28px;right:28px}
+  .tb-tools{display:none}
+  .side-extra{display:flex;flex-direction:column;gap:4px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+  main{padding-bottom:48px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important;animation-delay:0s!important}}
 
@@ -166,7 +178,8 @@ main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 86px)}
 .search input{flex:1;min-width:0;border:none;background:none;font:inherit;font-size:16.5px;color:var(--ink);outline:none;height:100%}
 .search input::placeholder,.search .ph{color:var(--muted);font-size:16.5px}
 .search:focus-within{border-color:var(--brand-2)}
-.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none;margin-right:-16px;padding-right:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}
+.filters select{flex:1 1 150px;min-width:0;max-width:100%}
 .filters::-webkit-scrollbar{display:none}
 .filters select{font:inherit;font-size:14px;font-weight:600;color:var(--ink-2);background:var(--surface);border:1.5px solid var(--line);
   border-radius:999px;padding:8px 12px;max-width:230px;height:40px}
@@ -286,9 +299,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nkids .nrow{padding-left:4px}
 
 /* ---------- dicionário ---------- */
-.az{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:12px;margin-right:-16px;padding-right:16px}
+.az{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:14px}
 .az::-webkit-scrollbar{display:none}
-.az button{flex:none;width:38px;height:38px;border-radius:12px;font-family:var(--ff-d);font-weight:700;font-size:15px;background:var(--surface);box-shadow:var(--shadow);color:var(--link)}
+.az button{flex:none;width:40px;height:40px;border-radius:12px;font-family:var(--ff-d);font-weight:700;font-size:15px;background:var(--surface);box-shadow:var(--shadow);color:var(--link)}
 .letter{font-family:var(--ff-d);font-size:28px;font-weight:700;color:var(--link);padding:10px 2px 0;scroll-margin-top:80px}
 
 /* ---------- resoluções ---------- */
@@ -545,8 +558,8 @@ var MARK='<svg class="brandmark" viewBox="0 0 34 34" aria-hidden="true"><rect wi
 
 /* ---------- estado ---------- */
 var TABS=[['inicio','Início'],['arvore','Árvore'],['dicionario','Dicionário'],['termos','Termos'],['resolucoes','Resoluções']];
-var VIEWS={inicio:'Início',arvore:'Árvore de domínio',dicionario:'Dicionário',termos:'Termos nas resoluções',
-  resolucoes:'Resoluções do Conarq',busca:'Busca',sobre:'Sobre esta base',sugerir:'Sugerir ao dicionário'};
+var VIEWS={inicio:'Início',arvore:'Árvore de domínio',dicionario:'Dicionário',termos:'Termos',
+  resolucoes:'Resoluções',busca:'Busca',sobre:'Sobre esta base',sugerir:'Sugerir ao dicionário'};
 var st={view:'inicio',stack:[],q:{dicionario:'',termos:'',resolucoes:'',busca:''},
   f:{ramo:'',anel:'',enc:'',conv:'',classe:'',status:''},
   lim:{termos:50,busca:30}, open:{}, tbl:{}};
@@ -653,6 +666,8 @@ function vInicio(){
         '<span class="rc"><b style="color:var(--ink);font-size:16px">'+c+'</b></span></button>';
     }).join('')+'</div></section>';
   h+=cartaoContribua();
+  h+='<section class="sec"><button class="rrow sobre-link" data-go="sobre"><span class="rnum" style="background:var(--brand);color:var(--on-brand)">'+ico('info')+'</span>'+
+    '<span class="rn">Sobre o aplicativo<span class="xh" style="display:block;color:var(--muted);font-family:var(--ff-ui);font-size:13.5px;font-weight:400">Quem faz, como instalar no celular, licença e privacidade</span></span></button></section>';
   h+='<section class="sec"><div class="sec-h"><h3>O diagnóstico em números</h3></div><div class="kpis">'+
     k.map(function(x){return '<div class="kpi"><b>'+nfmt(x[1])+'</b><span>'+esc(x[0])+'</span></div>';}).join('')+'</div></section>';
   h+=chartSec('ramo','Termos das resoluções, por ramo','Quantos termos definidos nas resoluções caem em cada ramo, separando o anel nuclear do afim.',
@@ -683,8 +698,7 @@ function nodes(parent,lvl){
 }
 function vArvore(){
   var allOpen=C.ramos.every(function(r){return st.open['R'+r.n];});
-  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Versão 0.4, com '+nfmt(ARVTOTAL)+' termos em 8 ramos. Cada termo ocupa uma só posição. As remissivas aparecem junto do termo para o qual remetem. '+
-    'Toque no nome para abrir a ficha.</p><button class="btn-link" data-tree="'+(allOpen?'close':'open')+'">'+(allOpen?'Fechar todos':'Abrir todos')+'</button></div>'+
+  return '<div class="sec-h" style="margin-bottom:4px"><p class="note" style="max-width:52ch">Versão 0.4, com '+nfmt(ARVTOTAL)+' termos em 8 ramos. Toque num ramo para abrir e no nome do termo para ver a ficha.</p><button class="btn-link" data-tree="'+(allOpen?'close':'open')+'">'+(allOpen?'Fechar todos':'Abrir todos')+'</button></div>'+
     C.ramos.map(function(r){ var op=!!st.open['R'+r.n], c=RAMOCOUNT[r.n]||0;
       return '<div class="folder'+(op?' open':'')+'" style="'+rc(r.n)+'" id="ramo-'+r.n+'"><button class="fhead" data-tog="R'+r.n+'" aria-expanded="'+op+'">'+
         '<span class="rnum">'+r.n+'</span><span><span class="fn">'+esc(r.nome)+'</span><span class="fc">'+c+' '+pl(c,'termo','termos')+'</span></span>'+
@@ -1257,21 +1271,24 @@ function viewHtml(){
 }
 function render(){
   var top=st.stack[st.stack.length-1];
-  var tools='<button class="icon-btn" data-go="busca" aria-label="Buscar">'+ico('busca')+'</button>'+
-    '<button class="icon-btn" data-go="sobre" aria-label="Sobre esta base">'+ico('info')+'</button>';
+  var sugOn=st.view==='sugerir'||(top&&top.t==='sug');
+  var sugAttr=top&&top.t==='termo'&&VERI[nz(top.k)]?' data-sug="alterar" data-sterm="'+esc(VERI[nz(top.k)][V_TERMO])+'"':
+    top&&top.t==='res'?' data-sug="correcao" data-sterm="Resolução nº '+esc(top.k)+'"':' data-fab="1"';
+  var tools='<div class="tb-tools">'+(st.view==='busca'&&!top?'':'<button class="icon-btn" data-go="busca" aria-label="Buscar">'+ico('busca')+'</button>')+
+    (sugOn?'':'<button class="tb-sug"'+sugAttr+'>'+ico('pena')+'<span>Sugerir</span></button>')+'</div>';
   var title=top?(top.t==='termo'?cap(top.k):top.t==='sug'?VIEWS.sugerir:'Resolução nº '+top.k):VIEWS[st.view];
   document.getElementById('topbar').innerHTML=(top||SOBREPOSTAS[st.view]
       ?'<button class="tb-back" data-back="1" aria-label="Voltar">'+ico('volta')+'</button>':MARK)+
-    '<div class="tb-main"><span class="tb-eyebrow">'+(top?(top.t==='termo'?'Ficha do termo':top.t==='sug'?'Ficha de sugestão':'Ficha da resolução'):'Terminologia arquivística')+'</span>'+
+    '<div class="tb-main">'+(top?'<span class="tb-eyebrow">'+(top.t==='termo'?'Ficha do termo':top.t==='sug'?'Ficha de sugestão':'Ficha da resolução')+'</span>':'')+
     '<span class="tb-title">'+esc(title)+'</span></div>'+tools;
   var hero=(!top&&st.view==='inicio')?heroInicio():'';
-  var fab=(!top&&!SOBREPOSTAS[st.view])?'<button class="fab" data-fab="1" aria-label="Sugerir um termo ou uma correção">'+ico('pena')+'Sugerir</button>':'';
-  var m=document.getElementById('main'), tinhaFab=!!m.querySelector('.fab');
-  m.innerHTML=hero+'<div class="wrap" id="wrap">'+viewHtml()+'</div>'+fab;
-  if(tinhaFab){ var fb=m.querySelector('.fab'); if(fb) fb.style.animation='none'; }
+  var m=document.getElementById('main');
+  m.innerHTML=hero+'<div class="wrap" id="wrap">'+viewHtml()+'</div>';
   document.getElementById('tabbar').innerHTML='<div class="side-brand">'+MARK+'<span>Dicionário de<br>Terminologia Arquivística</span></div>'+TABS.map(function(t){
     return '<button data-tab="'+t[0]+'"'+(st.view===t[0]?' aria-current="page"':'')+'><span class="pill">'+ico(t[0])+'</span><span class="lb">'+t[1]+'</span></button>';
-  }).join('');
+  }).join('')+'<div class="side-extra">'+[['busca','busca','Buscar'],['sugerir','pena','Sugerir'],['sobre','info','Sobre']].map(function(t){
+    return '<button '+(t[0]==='sugerir'?'data-fab="1"':'data-go="'+t[0]+'"')+(st.view===t[0]&&!top?' aria-current="page"':'')+'><span class="pill">'+ico(t[1])+'</span><span class="lb">'+t[2]+'</span></button>';
+  }).join('')+'</div>';
 }
 function refreshResults(){
   var wrap=document.getElementById('wrap'); if(!wrap) return;
