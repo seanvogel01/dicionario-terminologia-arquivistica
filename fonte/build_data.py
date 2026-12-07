@@ -162,6 +162,7 @@ for m in AJ['arvore'].get('mover', []):
         avisos.append('árvore: não consegui mover "%s"' % m['termo']); continue
     n['pai'] = pai
     if m.get('classe'): n['classe'] = m['classe']
+    if m.get('relacao') is not None: n['relacao'] = m['relacao']
 # nós retirados da árvore (só se não tiverem filhos nem forem verbete)
 for r in AJ['arvore'].get('retirar', []):
     n = _no(r)

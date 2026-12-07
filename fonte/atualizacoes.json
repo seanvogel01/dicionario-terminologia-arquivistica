@@ -1,5 +1,16 @@
 [
   {
+    "data": "2026-12-07",
+    "versao": "0.6.12",
+    "titulo": "Documento digital, documento eletrônico e documentação cartográfica",
+    "itens": [
+      "Documento digital e documento eletrônico passaram a espécies de documento (2.4.1 e 2.4.2), porque nem todo documento digital ou eletrônico é arquivístico.",
+      "Documentação cartográfica passou a espécie de documentação iconográfica (2.5.7.1), porque transmite a informação por imagem.",
+      "Os códigos do ramo 2 foram renumerados."
+    ],
+    "sugestoes": []
+  },
+  {
     "data": "2026-12-06",
     "versao": "0.6.11",
     "titulo": "Navegação mais direta e novas cores",
