@@ -1,6 +1,15 @@
 [
   {
     "data": "2026-12-07",
+    "versao": "0.6.13",
+    "titulo": "Definições que começam pelo termo superior",
+    "itens": [
+      "As definições de documentação cartográfica, documento digital e documento eletrônico passaram a começar pelo termo superior que têm na árvore: documentação iconográfica, no primeiro caso, e documento, nos outros dois."
+    ],
+    "sugestoes": []
+  },
+  {
+    "data": "2026-12-07",
     "versao": "0.6.12",
     "titulo": "Documento digital, documento eletrônico e documentação cartográfica",
     "itens": [
