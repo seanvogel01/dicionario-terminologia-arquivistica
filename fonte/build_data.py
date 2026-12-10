@@ -1,10 +1,14 @@
-import json, re, unicodedata, collections
+import json, re, unicodedata, collections, sys
 
 import os
+# uso: python3 build_data.py [--permitir-avisos]
+# Se algum ajuste de fonte/ajustes.json não puder ser aplicado (nome errado, nó não encontrado...), a geração
+# para sem gravar nada. Com --permitir-avisos, grava assim mesmo e só mostra os avisos.
+PERMITIR_AVISOS = '--permitir-avisos' in sys.argv[1:]
 # dados.json é gerado por extract.py a partir das planilhas
 D = os.path.dirname(os.path.abspath(__file__)) + '/'
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
-d = json.load(open(D+'dados.json'))
+d = json.load(open(D+'dados.json', encoding='utf-8'))
 
 def clean(t):
     if t is None: return ''
@@ -136,6 +140,10 @@ if LIMPA and not DIAG_ATUAL:
     raise SystemExit('A planilha de seleção está na versão 0.4, mas a de diagnóstico ainda traz os códigos da árvore antiga.\n'
                      'Use a planilha de diagnóstico na versão 0.4 ou posterior (coluna "Código na árvore 0.4").')
 nos = [{'planilha': a['codigo'], 'antigo': a['codigo'], 'termo': clean(a['termo']), 'classe': clean(a['classificacao']), 'relacao': clean(a.get('relacao', ''))} for a in d['arvore']]
+_dup = [c for c, k in collections.Counter(n['planilha'] for n in nos).items() if k > 1]
+if _dup:
+    raise SystemExit('A árvore da planilha tem códigos repetidos: %s\n'
+                     'Confira se algum código foi digitado como número (4.10 vira 4.1) ou duplicado.' % ', '.join(_dup))
 _por_cod = {n['planilha']: n for n in nos}
 for n in nos:
     n['pai'] = _por_cod.get(n['planilha'].rsplit('.', 1)[0]) if '.' in n['planilha'] else None
@@ -166,7 +174,10 @@ for m in AJ['arvore'].get('mover', []):
 # nós retirados da árvore (só se não tiverem filhos nem forem verbete)
 for r in AJ['arvore'].get('retirar', []):
     n = _no(r)
-    if n is None: continue
+    if n is None:
+        if not any(nz(a['termo']) == nz(r) for a in d['arvore']):
+            avisos.append('árvore: não achei o nó "%s" para retirar' % r)
+        continue
     if any(x['pai'] is n for x in nos) or nz(r) in _VERB:
         avisos.append('árvore: "%s" não pode ser retirado (tem subordinados ou é verbete)' % r); continue
     nos.remove(n)
@@ -180,6 +191,13 @@ def _numerar(pai):
         f['cod'] = f['planilha'] if pai is None else '%s.%d' % (pai['cod'], i)
         ordenados.append(f); _numerar(f)
 _numerar(None)
+if len(ordenados) != len(nos):
+    _fora = sorted(n['termo'] for n in nos if n not in ordenados)
+    raise SystemExit('árvore: %d nós ficaram fora da numeração (um nó foi posto sob ele mesmo ou sob um subordinado seu): %s'
+                     % (len(_fora), ', '.join(_fora)))
+_dupn = [k for k, q in collections.Counter(nz(n['termo']) for n in ordenados).items() if q > 1]
+if _dupn:
+    raise SystemExit('árvore: o mesmo nome aparece em mais de um nó: %s' % ', '.join(_dupn))
 MAPA = {n['antigo']: n['cod'] for n in ordenados if n['antigo']}
 for r in AJ['arvore'].get('retirar', []):
     for a in d['arvore']:
@@ -195,6 +213,8 @@ for r in AJ['arvore'].get('remissivas', []):
     if k not in _VERB:
         avisos.append('árvore: a remissiva "%s" não é verbete da planilha' % r['termo']); continue
     cods = [_NO[nz(x)] for x in r['no'] if nz(x) in _NO]
+    for x in r['no']:
+        if nz(x) not in _NO: avisos.append('árvore: a remissiva "%s" aponta para "%s", que não é nó da árvore' % (r['termo'], x))
     if cods: REMETE[_VERB[k][0]] = cods
     else: avisos.append('árvore: não achei o nó de destino da remissiva "%s"' % r['termo'])
 _REM = {nz(k): v for k, v in REMETE.items()}
@@ -245,6 +265,10 @@ _ALIAS = {nz(a): nz(k) for k, formas in EQUIV.items() for a in formas}
 #   demais casos, "Anel afim" para termo do anel afim.
 # Nos demais termos, só o código da árvore é atualizado para a numeração nova.
 atualizados = []
+_TERMOS_DIAG = {t[0] for t in termos}
+for k in AJ['diagnostico']:
+    if not k.startswith('_') and k not in _TERMOS_DIAG:
+        avisos.append('diagnóstico: "%s" não é termo da planilha de diagnóstico (confira a grafia)' % k)
 for t in termos:
     k = nz(t[0]); kv = k if k in _VERB else _ALIAS.get(k)
     antes = (t[9], t[10], t[12])
@@ -311,10 +335,11 @@ def _apos(rotulo, n=0):
 def tabela(rotulo, n=0):
     return [[c[0], int(float(c[-1]))] for c in _apos(rotulo, n)]
 
+# todos os indicadores são contados dos dados (os últimos três, mais abaixo, depois dos ajustes)
 kpis = [
-    ['Resoluções examinadas', 60], ['Com terminologia', 31], ['Ocorrências compiladas', 2085],
-    ['Termos distintos', 1491], ['Anel nuclear', 747], ['Verbetes a harmonizar', 74],
-    ['Candidatos prioritários', 101],
+    ['Resoluções examinadas', len(resolucoes)], ['Com terminologia', sum(1 for r in resolucoes if r[7] > 0)],
+    ['Ocorrências compiladas', len(d['compilacao'])], ['Termos distintos', len(termos)],
+    ['Anel nuclear', 0], ['Verbetes a harmonizar', 0], ['Candidatos prioritários', 0],
 ]
 por_ramo = [[ramo_n(c[0]), int(float(c[1])), int(float(c[2])), int(float(c[3]))] for c in _apos('Ramo da árvore')]
 graficos = {
@@ -367,14 +392,19 @@ for nome, linhas in [('árvore', arvore), ('resoluções', resolucoes), ('termos
     for l in linhas:
         for i, x in enumerate(l): confere('%s %s, coluna %d' % (nome, l[0], i), x)
 confere('indicadores', json.dumps([kpis, graficos], ensure_ascii=False))
+if avisos and not PERMITIR_AVISOS:
+    print('\nATENÇÃO: há ajustes que não puderam ser aplicados. Nada foi gravado.')
+    for x in avisos: print('  -', x)
+    print('Corrija fonte/ajustes.json (ou a planilha). Para gravar assim mesmo: python3 build_data.py --permitir-avisos')
+    raise SystemExit(1)
 if sobras:
     print('\nATENÇÃO: sobrou anotação de trabalho nos dados. Nada foi gravado.')
     for s in sobras[:40]: print('  -', s)
     raise SystemExit(1)
 
-with open(OUT+'core.js','w') as f:
+with open(OUT+'core.js','w', encoding='utf-8') as f:
     f.write('window.CORE=' + json.dumps(core, ensure_ascii=False, separators=(',',':')) + ';')
-with open(OUT+'../data/ocorrencias.json','w') as f:
+with open(OUT+'../data/ocorrencias.json','w', encoding='utf-8') as f:
     json.dump({'rows': oc}, f, ensure_ascii=False, separators=(',',':'))
 
 import os

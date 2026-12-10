@@ -2,3 +2,7 @@ fonte/dados.json
 __pycache__/
 sugestoes.csv
 fonte/equipe.txt
+# dados pessoais (sugestões e cópias do banco): nunca no repositório
+*.csv
+copia*.json
+carga*.sql

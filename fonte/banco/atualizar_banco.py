@@ -102,14 +102,15 @@ def sql_carga(t, corrente, linhas_versoes, lote=300):
               'carga_termos_diagnostico, carga_ocorrencias;']
     vs = ',\n'.join('(%s,%s,%s,%s,%s)' % (lit(a), lit(b), lit(c) + ('::date' if c else ''), lit(d), lit(e))
                     for a, b, c, d, e in linhas_versoes)
-    blocos.append('insert into versoes (app, arvore, data, titulo, itens) values\n' + vs +
-                  '\non conflict (app) do update set data = excluded.data, titulo = excluded.titulo, itens = excluded.itens,'
-                  " arvore = coalesce(nullif(excluded.arvore, ''), versoes.arvore);")
+    # a versão é registrada no mesmo comando que troca os dados: se a troca falhar, a versão nova não fica registrada
+    sql_versoes = ('insert into versoes (app, arvore, data, titulo, itens) values\n' + vs +
+                   '\non conflict (app) do update set data = excluded.data, titulo = excluded.titulo, itens = excluded.itens,'
+                   " arvore = coalesce(nullif(excluded.arvore, ''), versoes.arvore);")
     for nome, linhas in t.items():
         for i in range(0, len(linhas), lote):
             vals = ',\n'.join('(' + ','.join(lit(x) for x in l) + ')' for l in linhas[i:i + lote])
             blocos.append('insert into carga_%s values\n%s;' % (nome, vals))
-    final = 'select aplicar_carga(%s) as resultado;' % lit(corrente)
+    final = sql_versoes + '\nselect aplicar_carga(%s) as resultado;' % lit(corrente)
     return blocos, final
 
 
@@ -134,7 +135,7 @@ def sql_github(itens):
         if not d:
             dados = {'texto': corpo.strip()}
         sit = situacao(i)
-        sit = sit if sit in ('Em análise', 'Incorporada', 'Não acolhida', 'Duplicada') else 'Não acolhida'
+        sit = sit if sit in ('Em análise', 'Incorporada', 'Não acolhida', 'Duplicada', 'Encerrada') else 'Encerrada'
         out.append('insert into sugestoes (criada_em, tipo, termo, dados, nome, instituicao, origem, github, situacao) values '
                    '(%s, %s, %s, %s::jsonb, %s, %s, \'github\', %d, %s) on conflict (github) where github is not null do nothing;'
                    % (lit(i.get('created_at')), lit(tipo), lit(termo), lit(json.dumps(dados, ensure_ascii=False)),

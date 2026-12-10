@@ -12,7 +12,7 @@ struct TelaWeb: UIViewRepresentable {
         let configuracao = WKWebViewConfiguration()
         configuracao.setURLSchemeHandler(Conteudo(), forURLScheme: Conteudo.esquema)
         // o conteúdo reconhece que está dentro do app por esta marca
-        configuracao.applicationNameForUserAgent = "DTA-App/0.6.13"
+        configuracao.applicationNameForUserAgent = "DTA-App/0.6.14"
 
         let web = WKWebView(frame: .zero, configuration: configuracao)
         web.navigationDelegate = context.coordinator
@@ -110,5 +110,11 @@ final class Navegacao: NSObject, WKNavigationDelegate, WKUIDelegate {
             UIApplication.shared.open(url)
         }
         return nil
+    }
+
+    /// Se o iOS encerrar a parte que desenha a página (falta de memória, por exemplo), a página é recarregada
+    /// em vez de a tela ficar em branco.
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        webView.reload()
     }
 }

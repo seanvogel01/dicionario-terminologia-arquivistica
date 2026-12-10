@@ -6,10 +6,12 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
+import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.SystemBarStyle
@@ -25,6 +27,7 @@ import androidx.webkit.WebViewAssetLoader
 class MainActivity : ComponentActivity() {
 
     private lateinit var web: WebView
+    private var telaPerdida = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -72,7 +75,16 @@ class MainActivity : ComponentActivity() {
                 try {
                     startActivity(Intent(Intent.ACTION_VIEW, request.url))
                 } catch (_: ActivityNotFoundException) {
+                    Toast.makeText(this@MainActivity, "Não há navegador no aparelho para abrir este endereço.", Toast.LENGTH_LONG).show()
                 }
+                return true
+            }
+
+            // Se o sistema encerrar a parte que desenha a tela (falta de memória, por exemplo), a tela é refeita
+            // em vez de o app fechar.
+            override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+                telaPerdida = true
+                recreate()
                 return true
             }
         }
@@ -93,12 +105,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        web.saveState(outState)
+        if (!telaPerdida) web.saveState(outState)
     }
 
     private companion object {
         const val ENDERECO_INTERNO = WebViewAssetLoader.DEFAULT_DOMAIN
         const val INICIO = "https://$ENDERECO_INTERNO/assets/www/index.html"
-        const val MARCA_DO_APP = "DTA-App/0.6.13"
+        const val MARCA_DO_APP = "DTA-App/0.6.14"
     }
 }

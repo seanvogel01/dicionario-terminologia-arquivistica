@@ -12,11 +12,13 @@ on:
       - "index.html"
       - "data/**"
       - "icons/**"
+      - "manifest.webmanifest"
       - ".github/workflows/apps.yml"
   workflow_dispatch:
 
+# só leitura por padrão; a permissão de escrita fica só no passo que publica o arquivo de instalação
 permissions:
-  contents: write
+  contents: read
 
 # uma compilação por vez, para duas atualizações seguidas não mexerem na mesma release ao mesmo tempo
 concurrency:
@@ -27,8 +29,13 @@ jobs:
   android:
     name: Android (Kotlin)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@v4
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -41,10 +48,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSAO=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' android/app/build.gradle.kts)
+          if [ -z "$VERSAO" ]; then echo "não achei versionName em android/app/build.gradle.kts"; exit 1; fi
           ARQUIVO="terminologia-android-$VERSAO-teste.apk"
           cp android/app/build/outputs/apk/debug/app-debug.apk "$ARQUIVO"
           # a release é recriada a cada compilação, para a data, o código e a versão ficarem certos
-          gh release delete android-teste --cleanup-tag --yes || true
+          if gh release view android-teste >/dev/null 2>&1; then
+            gh release delete android-teste --cleanup-tag --yes
+          fi
           sleep 5
           gh release create android-teste "$ARQUIVO" --target "$GITHUB_SHA" \
             --title "Android (versão de teste) - versão $VERSAO" \
@@ -55,6 +65,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Compilar o app
         run: |
           xcodebuild -project ios/Terminologia.xcodeproj -scheme Terminologia \

@@ -17,6 +17,8 @@ _banco = os.path.join(F, 'banco', 'projeto.json')
 if os.path.exists(_banco):
     _p = json.load(open(_banco, encoding='utf-8'))
     extra += 'window.BANCO=%s;' % json.dumps({'url': _p['url'], 'chave': _p['chave_publica']})
+if tpl.count('__CORE__') != 1:
+    raise SystemExit('app_tpl.html: o marcador __CORE__ tem de aparecer uma vez só')
 tpl = tpl.replace('__CORE__', extra + '\n' + core, 1)
 cut = tpl.index('<header class="topbar"')
 head, body = tpl[:cut], tpl[cut:]
@@ -46,7 +48,7 @@ body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
 // dentro dos apps de Android e iPhone os arquivos já estão no aparelho: não há o que guardar
 if(!window.NATIVO && 'serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('uso sem internet indisponível:', e); }); });
 }
 </script>
 </body>
@@ -75,7 +77,7 @@ ver = h.hexdigest()[:10]
 sw = """const CACHE='conarq-%s';
 const PRE=['./','index.html','data/ocorrencias.json','manifest.webmanifest',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png','icons/favicon-32.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE)).then(()=>self.skipWaiting()));});
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(PRE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET') return;
@@ -83,7 +85,9 @@ self.addEventListener('fetch',e=>{
   // só o próprio site e as fontes ficam guardados; o envio de sugestões vai sempre pela rede
   if(u.origin!==location.origin && !/(^|\\.)fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname)) return;
   if(r.mode==='navigate'){
-    e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(CACHE).then(c=>c.put('index.html',cp));return res;})
+    // só a página do app (raiz ou index.html) é guardada, e só quando veio certa: uma página de erro nunca toma o lugar do app
+    const app=u.origin===location.origin&&(u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'));
+    e.respondWith(fetch(r).then(res=>{ if(app&&res.ok&&res.type==='basic'){const cp=res.clone();caches.open(CACHE).then(c=>c.put('index.html',cp));} return res;})
       .catch(()=>caches.match('index.html')));
     return;
   }
@@ -94,7 +98,7 @@ self.addEventListener('fetch',e=>{
 });
 """ % ver
 open(os.path.join(SITE, 'sw.js'), 'w', encoding='utf-8').write(sw)
-open(os.path.join(SITE, '.nojekyll'), 'w').close()
+open(os.path.join(SITE, '.nojekyll'), 'w', encoding='utf-8').close()
 print('site pronto, cache', ver)
 for f in ['index.html', 'data/ocorrencias.json', 'sw.js', 'manifest.webmanifest']:
     print(' ', f, os.path.getsize(os.path.join(SITE, f))//1024, 'KB')

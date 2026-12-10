@@ -27,7 +27,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0d0a24; --surface:#17123a; --surface-2:#211a4d; --ink:#eeeaf8; --ink-2:#c6c0e0; --muted:#9a92bd;
   --line:#2a2258; --line-2:#3d3378;
-  --brand:#120d33; --brand-2:#d93d48; --brand-3:#3a2a8c; --on-brand:#f4f2fc; --on-brand-2:#c3bce8; --link:#ff8a92; --sel:#3a1f3a;
+  --brand:#120d33; --brand-2:#d43742; --brand-3:#3a2a8c; --on-brand:#f4f2fc; --on-brand-2:#c3bce8; --link:#ff8a92; --sel:#3a1f3a;
   --hi:#ffb547; --hi-soft:#3d2a10; --hi-ink:#ffd59a;
   --lime:#3ee0c5; --lime-ink:#120d33; --wine:#7b52e0; --wine-soft:#2a1a45;
   --focus:#3ee0c5;
@@ -39,7 +39,7 @@
 :root[data-theme="dark"]{
   --bg:#0d0a24; --surface:#17123a; --surface-2:#211a4d; --ink:#eeeaf8; --ink-2:#c6c0e0; --muted:#9a92bd;
   --line:#2a2258; --line-2:#3d3378;
-  --brand:#120d33; --brand-2:#d93d48; --brand-3:#3a2a8c; --on-brand:#f4f2fc; --on-brand-2:#c3bce8; --link:#ff8a92; --sel:#3a1f3a;
+  --brand:#120d33; --brand-2:#d43742; --brand-3:#3a2a8c; --on-brand:#f4f2fc; --on-brand-2:#c3bce8; --link:#ff8a92; --sel:#3a1f3a;
   --hi:#ffb547; --hi-soft:#3d2a10; --hi-ink:#ffd59a;
   --lime:#3ee0c5; --lime-ink:#120d33; --wine:#7b52e0; --wine-soft:#2a1a45;
   --focus:#3ee0c5;
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;pad
 .tb-main{min-width:0;flex:1;display:flex;flex-direction:column}
 .tb-eyebrow{font-size:12px;font-weight:700;letter-spacing:0;color:var(--lime);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-title{font-family:var(--ff-d);font-size:18.5px;font-weight:700;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-title{margin:0;font-family:var(--ff-d);font-size:18.5px;line-height:1.3;font-weight:700;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-back{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:var(--on-brand);background:rgba(255,255,255,.1)}
 .tb-back:hover,.icon-btn:hover{background:rgba(255,255,255,.18)}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none;color:var(--on-brand)}
@@ -169,9 +169,11 @@ main{padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 28px)}
 /* ---------- peças ---------- */
 .sec{margin-bottom:30px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
-.sec-h h3{font-size:19px;font-weight:700;letter-spacing:0;min-width:0}
+.sec-h h2,.sec-h h3{font-size:19px;font-weight:700;letter-spacing:0;min-width:0}
 .sec-h .aside{font-size:13.5px;color:var(--muted)}
 .btn-link{color:var(--link);font-weight:600;font-size:14px;white-space:nowrap;flex:none}
+.field .btn-link{padding-block:3px;min-height:24px}
+.tb-title:focus:not(:focus-visible){outline:none}
 .search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid transparent;box-shadow:var(--shadow);
   border-radius:999px;padding:0 18px;height:52px;margin-bottom:14px;width:100%;color:var(--muted)}
 .search svg{width:21px;height:21px;flex:none}
@@ -408,7 +410,7 @@ a.tcard{text-decoration:none;color:inherit}
 .contrib::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(118deg,transparent 0 84%,var(--brand-2) 84% 94%,transparent 94%),linear-gradient(118deg,transparent 0 94%,var(--lime) 94%)}
 .contrib>*{position:relative;z-index:1}
-.contrib h3{font-size:18.5px;font-weight:700;letter-spacing:0;max-width:84%}
+.contrib h2,.contrib h3{font-size:18.5px;font-weight:700;letter-spacing:0;max-width:84%}
 .contrib p{color:var(--on-brand-2);font-size:14.5px;margin:6px 0 14px;max-width:86%}
 .contrib .row{display:flex;gap:8px;flex-wrap:wrap}
 .contrib .cta{flex:1;min-width:140px;min-height:46px;font-size:14px;padding:8px 10px;background:var(--hi);color:#1c1300;box-shadow:none}
@@ -469,9 +471,18 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function nz(s){return String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();}
 function hl(text,q){
-  var t=String(text||''); if(!q) return esc(t);
-  var i=nz(t).indexOf(nz(q)); if(i<0) return esc(t);
-  return esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));
+  var t=String(text||''), nq=nz(q); if(!nq) return esc(t);
+  /* normaliza como nz(), guardando para cada letra normalizada a posição no texto original */
+  var out='', pos=[];
+  for(var k=0;k<t.length;k++){
+    var c=t.charAt(k);
+    if(/\s/.test(c)){ if(out&&out.charAt(out.length-1)!==' '){ out+=' '; pos.push(k); } continue; }
+    var n=c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    for(var j=0;j<n.length;j++){ out+=n.charAt(j); pos.push(k); }
+  }
+  var i=out.indexOf(nq); if(i<0) return esc(t);
+  var a=pos[i], b=pos[i+nq.length-1]+1;
+  return esc(t.slice(0,a))+'<mark>'+esc(t.slice(a,b))+'</mark>'+esc(t.slice(b));
 }
 function nfmt(n){return (n==null?'':String(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
 function pl(n,s,p){return n===1?s:p;}
@@ -564,15 +575,35 @@ var st={view:'inicio',stack:[],q:{dicionario:'',termos:'',resolucoes:'',busca:''
   f:{ramo:'',anel:'',enc:'',conv:'',classe:'',status:''},
   lim:{termos:50,busca:30}, open:{}, tbl:{}};
 
+function temView(h){ return Object.prototype.hasOwnProperty.call(VIEWS,h); }
+function hashView(){ var h=location.hash.slice(1); if(h==='painel'||h==='') h='inicio'; if(h==='sugestoes') h='sugerir'; return temView(h)?h:''; }
+/* cada tela e cada ficha aberta é uma entrada no histórico: o Voltar do navegador fecha a ficha ou volta de tela */
+function marcar(nova){ try{ var e={stack:st.stack.map(function(x){return {t:x.t,k:x.k,y:x.y};})};
+  if(nova) history.pushState(e,'','#'+st.view); else history.replaceState(e,'','#'+st.view); }catch(x){} }
+function focoTitulo(){ var h=document.querySelector('#topbar h1'); if(h) try{ h.focus({preventScroll:true}); }catch(x){} }
 function go(view){
+  var mudou=view!==st.view||st.stack.length;
   st.view=view; st.stack=[];
-  if(location.hash.slice(1)!==view){ st.skipHash=true; location.hash=view; }
-  render(); anim(); scrollTop();
+  if(mudou||hashView()!==view) marcar(true);
+  render(); anim(); scrollTop(); focoTitulo();
 }
 function anim(){ var m=document.getElementById('main'); if(!m) return; m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter');
   clearTimeout(anim.t); anim.t=setTimeout(function(){ m.classList.remove('enter'); },900); }
-function push(entry){ entry.y=window.scrollY||0; st.stack.push(entry); render(); anim(); scrollTop(); }
-function back(){ var e=st.stack.pop(); render(); anim(); try{ window.scrollTo(0, st.stack.length?0:(e&&e.y)||0);}catch(x){} }
+function push(entry){ entry.y=window.scrollY||0; st.stack.push(entry); marcar(true); render(); anim(); scrollTop(); focoTitulo(); }
+function back(){
+  var hs=history.state;
+  if(hs&&hs.stack&&hs.stack.length===st.stack.length&&st.stack.length){ try{ history.back(); return; }catch(x){} }
+  var e=st.stack.pop(); marcar(false); render(); anim(); try{ window.scrollTo(0, st.stack.length?0:(e&&e.y)||0);}catch(x){} focoTitulo();
+}
+/* chamado quando o navegador anda no histórico (botão Voltar ou Avançar) */
+function sincronizar(){
+  var v=hashView()||'inicio', hs=history.state, pilha=(hs&&Array.isArray(hs.stack))?hs.stack:[];
+  pilha=pilha.filter(function(x){ return x&&((x.t==='termo'||x.t==='res')&&typeof x.k==='string'||x.t==='sug'); });
+  if(v===st.view&&JSON.stringify(pilha.map(function(x){return [x.t,x.k];}))===JSON.stringify(st.stack.map(function(x){return [x.t,x.k];}))) return;
+  var saiu=pilha.length<st.stack.length&&v===st.view?st.stack[pilha.length]:null;
+  st.view=v; st.stack=pilha.map(function(x){return {t:x.t,k:x.k,y:x.y||0};});
+  render(); anim(); try{ window.scrollTo(0, saiu&&!st.stack.length?(saiu.y||0):0); }catch(x){} focoTitulo();
+}
 function scrollTop(){ try{window.scrollTo(0,0);}catch(e){} }
 function openTermo(nome){ push({t:'termo',k:nome}); }
 function openRes(n){ push({t:'res',k:String(n)}); }
@@ -609,7 +640,7 @@ function chartSec(id,title,sub,rows,opt){
     body=(opt.stack?'<div class="legend"><span><i style="background:var(--s-nuc)"></i>Anel nuclear</span>'+
       '<span><i style="background:var(--s-afi)"></i>Anel afim</span></div>':'')+bars(vis,opt);
   }
-  return '<section class="sec"><div class="sec-h"><h3>'+esc(title)+'</h3><button class="btn-link" data-tbl="'+id+'">'+
+  return '<section class="sec"><div class="sec-h"><h2>'+esc(title)+'</h2><button class="btn-link" data-tbl="'+id+'">'+
     (show?'Ver gráfico':(opt.top&&rows.length>opt.top?'Ver todos':'Ver tabela'))+'</button></div>'+
     (sub?'<p class="note" style="margin:-6px 0 12px">'+esc(sub)+'</p>':'')+
     '<div class="card chart-card">'+body+(opt.nota?'<p class="note" style="margin-top:14px">'+esc(opt.nota)+'</p>':'')+'</div></section>';
@@ -659,7 +690,7 @@ function vInicio(){
       return '<button class="xcard x'+(i+1)+'" data-go="'+x[0]+'"><span class="xi">'+ico(x[1])+'</span><b>'+nfmt(x[2])+'</b>'+
         '<span class="xl">'+esc(x[3])+'</span><span class="xh">'+esc(x[4])+'</span></button>';
     }).join('')+'</div></section>';
-  h+='<section class="sec"><div class="sec-h"><h3>Ramos da árvore</h3><span class="aside">termos na árvore</span></div><div class="ramos">'+
+  h+='<section class="sec"><div class="sec-h"><h2>Ramos da árvore</h2><span class="aside">termos na árvore</span></div><div class="ramos">'+
     C.ramos.map(function(r){ var c=RAMOCOUNT[r.n]||0;
       return '<button class="rrow" style="'+rc(r.n)+'" data-ramo="'+r.n+'"><span class="rnum">'+r.n+'</span>'+
         '<span class="rn">'+esc(r.nome)+'<span class="rbar"><span style="width:'+(c/maxR*100).toFixed(1)+'%"></span></span></span>'+
@@ -668,7 +699,7 @@ function vInicio(){
   h+=cartaoContribua();
   h+='<section class="sec"><button class="rrow sobre-link" data-go="sobre"><span class="rnum" style="background:var(--brand);color:var(--on-brand)">'+ico('info')+'</span>'+
     '<span class="rn">Sobre o aplicativo<span class="xh" style="display:block;color:var(--muted);font-family:var(--ff-ui);font-size:13.5px;font-weight:400">Quem faz, como instalar no celular, licença e privacidade</span></span></button></section>';
-  h+='<section class="sec"><div class="sec-h"><h3>O diagnóstico em números</h3></div><div class="kpis">'+
+  h+='<section class="sec"><div class="sec-h"><h2>O diagnóstico em números</h2></div><div class="kpis">'+
     k.map(function(x){return '<div class="kpi"><b>'+nfmt(x[1])+'</b><span>'+esc(x[0])+'</span></div>';}).join('')+'</div></section>';
   h+=chartSec('ramo','Termos das resoluções, por ramo','Quantos termos definidos nas resoluções caem em cada ramo, separando o anel nuclear do afim.',
     g.ramo_anel.map(function(r){return [RAMO[r[0]]||r[0],r[1],r[2],rc(r[0])];}),{stack:true,dim:'Ramo',
@@ -790,14 +821,14 @@ function vBusca(){
   var rs=C.resolucoes.filter(function(r){return nz(r[R_EMENTA]).indexOf(nq)>=0||r[R_N]===q.trim();});
   if(!ts.length&&!vs.length&&!dv.length&&!rs.length) return h+'<p class="empty" style="padding-bottom:18px">Nada encontrado para “'+esc(q)+'”.</p>'+sugiraEste(q);
   var lim=st.lim.busca;
-  if(ts.length||vs.length) h+='<section class="sec"><div class="sec-h"><h3>Termos</h3><span class="aside">'+(ts.length+vs.length)+'</span></div><div class="list">'+
+  if(ts.length||vs.length) h+='<section class="sec"><div class="sec-h"><h2>Termos</h2><span class="aside">'+(ts.length+vs.length)+'</span></div><div class="list">'+
     vs.map(function(v){ var n=ramoDe(v[V_TERMO]); return '<button class="tcard" style="'+rc(n)+'" data-termo="'+esc(v[V_TERMO])+'"><div class="tc-name">'+hl(v[V_TERMO],q)+
       '</div><p class="tc-def">'+esc(v[V_PROP])+'</p><div class="tc-foot">'+ramoTag(n)+'<span class="tag dic">No dicionário</span></div></button>';}).join('')+
     ts.slice(0,lim).map(function(t){return termoCard(t,q);}).join('')+'</div>'+moreBtn('busca',Math.min(lim,ts.length),ts.length)+'</section>';
-  if(dv.length) h+='<section class="sec"><div class="sec-h"><h3>Aparece em definições</h3><span class="aside">'+dv.length+'</span></div><div class="list">'+
+  if(dv.length) h+='<section class="sec"><div class="sec-h"><h2>Aparece em definições</h2><span class="aside">'+dv.length+'</span></div><div class="list">'+
     dv.slice(0,20).map(function(v){ var n=ramoDe(v[V_TERMO]); return '<button class="tcard" style="'+rc(n)+'" data-termo="'+esc(v[V_TERMO])+'"><div class="tc-name">'+esc(v[V_TERMO])+
       '</div><p class="tc-def">'+hl(v[V_PROP],q)+'</p></button>';}).join('')+'</div></section>';
-  if(rs.length) h+='<section class="sec"><div class="sec-h"><h3>Resoluções</h3><span class="aside">'+rs.length+'</span></div><div class="list">'+
+  if(rs.length) h+='<section class="sec"><div class="sec-h"><h2>Resoluções</h2><span class="aside">'+rs.length+'</span></div><div class="list">'+
     rs.map(function(r){return resCard(r,q);}).join('')+'</div></section>';
   return h;
 }
@@ -845,7 +876,7 @@ function vTermo(nome){
     var parts=cod.split('.'), path=[];
     for(var i=1;i<=parts.length;i++){ var c=parts.slice(0,i).join('.'), nd=ARVI[c]; if(nd) path.push([c,nd[A_TERMO]]); }
     var aqui=ARVI[cod], relNo=aqui&&!rem?aqui[A_REL]:'', paiNo=path.length>1?path[path.length-2][1]:'';
-    h+='<section class="sec"><div class="sec-h"><h3>Na árvore de domínio</h3></div><div class="atree" style="'+rc(n)+'">'+
+    h+='<section class="sec"><div class="sec-h"><h2>Na árvore de domínio</h2></div><div class="atree" style="'+rc(n)+'">'+
       '<button class="arow raiz" data-go="arvore">'+ico('arvore')+'<span class="anome">Árvore de domínio</span></button>'+
       path.map(function(p,i){ var last=i===path.length-1, root=i===0, eu=last&&!rem;
         return '<button class="arow'+(eu?' aqui':'')+'" style="--lv:'+(i+1)+'" '+(root?'data-ramo="'+n+'"':eu?'disabled':'data-termo="'+esc(p[1])+'"')+'>'+
@@ -861,7 +892,7 @@ function vTermo(nome){
       '</section>';
   }
   if(t){
-    h+='<section class="sec"><div class="sec-h"><h3>Nas resoluções do Conarq</h3></div><div class="facts">'+
+    h+='<section class="sec"><div class="sec-h"><h2>Nas resoluções do Conarq</h2></div><div class="facts">'+
       fact('Definido em',t[T_NRES]+' '+pl(t[T_NRES],'resolução','resoluções')+(t[T_RES]?' <span style="color:var(--muted);font-weight:400">(nº '+esc(t[T_RES])+')</span>':''))+
       fact('Definições encontradas',t[T_OC])+fact('Redações diferentes',t[T_RED])+fact('As definições',esc(t[T_CONV]))+
       fact('Consta no DIBRATE',esc(t[T_DIBRATE]))+fact('Situação no dicionário',esc(t[T_SEL]))+fact('Encaminhamento',esc(t[T_ENC]))+
@@ -870,13 +901,13 @@ function vTermo(nome){
     h+='<section class="sec"><p class="note">Este termo não aparece definido nas resoluções do Conarq examinadas no diagnóstico.</p></section>';
   }
   if(v){
-    h+='<section class="sec"><div class="sec-h"><h3>Verbete do dicionário</h3></div><div class="card fields">'+
+    h+='<section class="sec"><div class="sec-h"><h2>Verbete do dicionário</h2></div><div class="card fields">'+
       field('Definições recolhidas',v[V_DEFS])+field('Fonte',v[V_FONTE],1)+field('Classificação',v[V_CLASS])+
       field('Outras denominações',v[V_OUTRAS])+verTambem(v[V_VER])+field('Nota de escopo',v[V_ESCOPO])+field('Gramática',v[V_GRAM])+
       field('Em outras línguas',v[V_LING])+'</div></section>';
   }
   if(t){
-    h+='<section class="sec"><div class="sec-h"><h3>Definições nas resoluções</h3><span class="aside">'+t[T_OC]+'</span></div>';
+    h+='<section class="sec"><div class="sec-h"><h2>Definições nas resoluções</h2><span class="aside">'+t[T_OC]+'</span></div>';
     if(OC){
       h+='<div class="list">'+(OCI[k]||[]).slice().sort(function(x,y){return (+x[O_RES])-(+y[O_RES]);}).map(ocCard).join('')+'</div>';
     } else {
@@ -887,7 +918,7 @@ function vTermo(nome){
     }
     h+='</section>';
   }
-  h+='<section class="sec"><div class="contrib"><h3>'+(v?'Tem algo a melhorar neste verbete?':'Este termo ainda não é verbete')+'</h3><p>'+
+  h+='<section class="sec"><div class="contrib"><h2>'+(v?'Tem algo a melhorar neste verbete?':'Este termo ainda não é verbete')+'</h2><p>'+
     (v?'Proponha uma nova redação da definição, uma nota de escopo, uma fonte ou outra mudança.':'Proponha a inclusão dele no dicionário, com definição e fonte.')+
     '</p><div class="row">'+(v?'<button class="cta" data-sug="alterar" data-sterm="'+esc(v[V_TERMO])+'">Sugerir alteração</button>':
       '<button class="cta" data-sug="novo" data-sterm="'+esc(nome)+'">Propor como verbete</button>')+
@@ -907,7 +938,7 @@ function vRes(n){
     fact('Tem terminologia',esc(r[R_TVER]||'—'))+'</div></section>';
   if(ts.length){
     var key='res'+n, lim=st.lim[key]||30;
-    h+='<section class="sec"><div class="sec-h"><h3>Termos definidos</h3><span class="aside">'+ts.length+'</span></div>'+
+    h+='<section class="sec"><div class="sec-h"><h2>Termos definidos</h2><span class="aside">'+ts.length+'</span></div>'+
       '<div class="list">'+ts.slice(0,lim).map(function(t){return termoCard(t,'');}).join('')+'</div>'+moreBtn(key,Math.min(lim,ts.length),ts.length)+'</section>';
   }
   return h;
@@ -921,7 +952,7 @@ window.addEventListener('appinstalled',function(){ installEvt=null; if(st.view==
 function vSobre(){
   var h='';
   if(window.SITE&&!window.NATIVO&&!isStandalone()){
-    h+='<section class="sec"><div class="sec-h"><h3>Instalar no celular</h3></div><div class="card fields">'+
+    h+='<section class="sec"><div class="sec-h"><h2>Instalar no celular</h2></div><div class="card fields">'+
       (installEvt?'<button class="more" style="margin:0;background:var(--hi);border-color:var(--hi);color:var(--hi-ink)" data-install="1">Instalar o app neste aparelho</button>':'')+
       field('iPhone','No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.')+
       field('Android','No Chrome, toque no menu ⋮ e depois em “Instalar app” ou “Adicionar à tela inicial”.')+
@@ -930,38 +961,38 @@ function vSobre(){
   h+='<section class="sec"><div class="card fields"><div class="field"><p>Aplicativo desenvolvido pela <b>Câmara Técnica de Terminologia Arquivística</b>. '+
     'Reúne o dicionário em construção, a árvore de domínio que organiza os termos e as definições encontradas nas resoluções do Conarq.</p></div>'+
     (VERSAO?'<p class="note">'+(VERSAO.versao?'Versão '+esc(VERSAO.versao)+' do aplicativo. ':'')+'Dados atualizados em '+dataBR(VERSAO.data)+'.</p>':'')+'</div></section>';
-  h+='<section class="sec"><div class="sec-h"><h3>O que você encontra</h3></div><div class="facts">'+
+  h+='<section class="sec"><div class="sec-h"><h2>O que você encontra</h2></div><div class="facts">'+
     [['arvore','Árvore de domínio','Os termos organizados em 8 ramos',ARVTOTAL],
      ['dicionario','Dicionário','Verbetes com proposta de definição',C.verbetes.length],
      ['termos','Termos','Definidos nas resoluções do Conarq',C.termos.length],
      ['resolucoes','Resoluções','Examinadas, da nº 1 à nº 60',C.resolucoes.length]].map(function(x){
       return '<button class="fact ir" data-go="'+x[0]+'"><span>'+esc(x[1])+'<small>'+esc(x[2])+'</small></span><b>'+nfmt(x[3])+'</b></button>';
     }).join('')+'</div></section>';
-  h+='<section class="sec"><div class="sec-h"><h3>Como ler</h3></div><div class="card fields">'+
+  h+='<section class="sec"><div class="sec-h"><h2>Como ler</h2></div><div class="card fields">'+
     field('Ramos','A árvore de domínio tem 8 ramos, cada um com a sua cor. O ramo mostra a que parte da Arquivologia o termo pertence.')+
     field('Proposta de definição','É o texto em construção pela Câmara Técnica. Ainda não foi aprovado e pode mudar.')+
     field('Nota de escopo','Dá o contexto da definição: como o termo é usado, o que ele abrange e com quais termos se relaciona.')+
     field('Anel nuclear e anel afim','Nos termos das resoluções, o anel nuclear reúne os que são próprios da Arquivologia. O anel afim reúne os de áreas vizinhas, como tecnologia e direito.')+
     '</div></section>';
-  h+='<section class="sec"><div class="sec-h"><h3>Fontes principais</h3></div><div class="card fields"><div class="field"><p>'+
+  h+='<section class="sec"><div class="sec-h"><h2>Fontes principais</h2></div><div class="card fields"><div class="field"><p>'+
     ['Dicionário brasileiro de terminologia arquivística, DIBRATE (Arquivo Nacional, 2005)',
      'Glossário da Câmara Técnica de Documentos Eletrônicos (Conarq)',
      'Dicionário de terminologia arquivística (Camargo e Bellotto, 1996)',
      'NOBRADE e ISAD(G)',
      'Resoluções do Conarq'].map(esc).join('\n')+'</p></div>'+
     '<p class="note">A fonte completa de cada definição está na ficha do verbete.</p></div></section>';
-  h+='<section class="sec"><div class="sec-h"><h3>Licença dos dados</h3></div><div class="card fields"><div class="field"><p>'+esc('Os dados do dicionário (árvore de domínio, verbetes e diagnóstico) são publicados sob a licença Creative Commons Atribuição-SemDerivações 3.0 (CC BY-ND 3.0), a mesma do portal do Conarq. Podem ser reproduzidos, com indicação da fonte. A adaptação e a incorporação em outros vocabulários dependem de autorização do Conarq.')+'</p></div></div></section>';
-  if(BANCO) h+='<section class="sec"><div class="sec-h"><h3>Sugestões e privacidade</h3></div><div class="card fields"><div class="field"><p>'+esc('As sugestões ficam guardadas no banco de dados do dicionário e são vistas apenas pela Câmara Técnica. Nome, instituição e e-mail de quem sugere não são publicados e são usados somente na análise das sugestões (Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais).')+'</p></div></div></section>';
+  h+='<section class="sec"><div class="sec-h"><h2>Licença dos dados</h2></div><div class="card fields"><div class="field"><p>'+esc('Os dados do dicionário (árvore de domínio, verbetes e diagnóstico) são publicados sob a licença Creative Commons Atribuição-SemDerivações 3.0 (CC BY-ND 3.0), a mesma do portal do Conarq. Podem ser reproduzidos, com indicação da fonte. A adaptação e a incorporação em outros vocabulários dependem de autorização do Conarq.')+'</p></div></div></section>';
+  if(BANCO) h+='<section class="sec"><div class="sec-h"><h2>Sugestões e privacidade</h2></div><div class="card fields"><div class="field"><p>'+esc('As sugestões ficam guardadas no banco de dados do dicionário e são vistas apenas pela Câmara Técnica. Nome, instituição e e-mail de quem sugere não são publicados e são usados somente na análise das sugestões (Lei nº 13.709/2018, Lei Geral de Proteção de Dados Pessoais).')+'</p></div></div></section>';
   h+=cartaoContribua();
   return h;
 }
 
 function sugiraEste(q){
-  return '<div class="contrib"><h3>Não achou o termo?</h3><p>Proponha “'+esc(q.trim())+'” à Câmara Técnica como novo verbete do dicionário.</p>'+
+  return '<div class="contrib"><h2>Não achou o termo?</h2><p>Proponha “'+esc(q.trim())+'” à Câmara Técnica como novo verbete do dicionário.</p>'+
     '<div class="row"><button class="cta" data-sug="novo" data-sterm="'+esc(q.trim().toLowerCase())+'">Sugerir este termo</button></div></div>';
 }
 function cartaoContribua(){
-  return '<section class="sec"><div class="contrib"><h3>Contribua com o dicionário</h3><p>Sentiu falta de um termo, viu uma definição a melhorar ou encontrou um erro? '+
+  return '<section class="sec"><div class="contrib"><h2>Contribua com o dicionário</h2><p>Sentiu falta de um termo, viu uma definição a melhorar ou encontrou um erro? '+
     'Envie uma sugestão à Câmara Técnica.</p><div class="row"><button class="cta" data-sug="novo">Sugerir um termo</button>'+
     '<button class="cta sec2" data-sug="correcao">Apontar um erro</button></div></div></section>';
 }
@@ -1090,11 +1121,11 @@ function checksHtml(){
 }
 function fg(id,opt){
   opt=opt||{}; var s=st.sug, req=REQ[s.tipo].indexOf(id)>=0, err=st.sugErr.indexOf(id)>=0, val=s[id]||'', lab=opt.label||ROT[id];
-  var ctl;
-  if(opt.options) ctl='<select id="s-'+id+'" data-s="'+id+'">'+opt.options.map(function(o){ var v=Array.isArray(o)?o[0]:o, t=Array.isArray(o)?o[1]:o;
+  var ctl, ai=err?' aria-invalid="true"':'';
+  if(opt.options) ctl='<select id="s-'+id+'" data-s="'+id+'"'+ai+'>'+opt.options.map(function(o){ var v=Array.isArray(o)?o[0]:o, t=Array.isArray(o)?o[1]:o;
       return '<option value="'+esc(v)+'"'+(v===val?' selected':'')+'>'+esc(t)+'</option>'; }).join('')+'</select>';
-  else if(opt.ta) ctl='<textarea id="s-'+id+'" data-s="'+id+'" rows="'+(opt.rows||4)+'"'+(opt.ph?' placeholder="'+esc(opt.ph)+'"':'')+'>'+esc(val)+'</textarea>';
-  else ctl='<input id="s-'+id+'" data-s="'+id+'" type="text" autocomplete="off" value="'+esc(val)+'"'+(opt.list?' list="'+opt.list+'"':'')+
+  else if(opt.ta) ctl='<textarea id="s-'+id+'" data-s="'+id+'"'+ai+' rows="'+(opt.rows||4)+'"'+(opt.ph?' placeholder="'+esc(opt.ph)+'"':'')+'>'+esc(val)+'</textarea>';
+  else ctl='<input id="s-'+id+'" data-s="'+id+'"'+ai+' type="text" autocomplete="off" value="'+esc(val)+'"'+(opt.list?' list="'+opt.list+'"':'')+
     (opt.ph?' placeholder="'+esc(opt.ph)+'"':'')+'>';
   return '<div class="fg'+(err?' err':'')+'"><label for="s-'+id+'">'+esc(lab)+(id==='campo'||id==='rel'?'':'<small>'+(req?'obrigatório':'opcional')+'</small>')+'</label>'+
     (opt.hint?'<span class="hint">'+opt.hint+'</span>':'')+ctl+'</div>';
@@ -1124,7 +1155,7 @@ function vSugerir(){
     (BANCO?'e analisada por ela. Não é preciso ter conta em nenhum serviço.':'pelo GitHub, onde fica registrada e pode ser acompanhada.')+'</p>';
   h+='<div class="seg" role="group" aria-label="Tipo de sugestão" style="margin-bottom:22px">'+TIPOS.map(function(t){
     return '<button data-stipo="'+t[0]+'" aria-pressed="'+(s.tipo===t[0])+'"><b>'+t[1]+'</b><small>'+t[2]+'</small></button>';}).join('')+'</div>';
-  if(st.sugErr.length) h+='<div class="aviso erro" id="sug-erro" style="margin-bottom:16px">Falta preencher: <b>'+st.sugErr.map(function(k){
+  if(st.sugErr.length) h+='<div class="aviso erro" id="sug-erro" role="alert" style="margin-bottom:16px">Falta preencher: <b>'+st.sugErr.map(function(k){
     return esc(k==='termo'&&s.tipo==='correcao'?'Termo ou lugar do app':k==='email'?'E-mail (o endereço parece incompleto)':ROT[k]);}).join(', ')+'</b>.</div>';
   h+='<datalist id="dl-arv">'+C.arvore.filter(function(a){return a[A_COD].indexOf('.')>0;}).map(function(a){return '<option value="'+esc(a[A_TERMO])+'">';}).join('')+'</datalist>'+
     '<datalist id="dl-verb">'+C.verbetes.map(function(v){return '<option value="'+esc(v[V_TERMO])+'">';}).join('')+'</datalist>';
@@ -1204,17 +1235,20 @@ function montarSugestao(){
 function enviarSugestao(armadilha){
   var s=st.sug, m=montarSugestao();
   st.envio='enviando'; render();
-  fetch(BANCO.url+'/rest/v1/rpc/enviar_sugestao',{method:'POST',headers:{apikey:BANCO.chave,'Content-Type':'application/json'},
+  var ctl=window.AbortController?new AbortController():null, tempo=setTimeout(function(){ if(ctl) ctl.abort(); },20000);
+  fetch(BANCO.url+'/rest/v1/rpc/enviar_sugestao',{method:'POST',signal:ctl?ctl.signal:undefined,headers:{apikey:BANCO.chave,'Content-Type':'application/json'},
     body:JSON.stringify({tipo:s.tipo,termo:s.termo.trim(),dados:m.dados,nome:s.nome.trim(),instituicao:s.inst.trim(),
       email:String(s.email||'').trim(),mostrar_nome:false,confirmacao:armadilha||''})})
     .then(function(r){ return r.json().catch(function(){return null;}).then(function(j){
-      if(!r.ok) throw new Error(j&&j.message?j.message:'código '+r.status); return j; }); })
-    .then(function(id){ st.envio=''; st.sugGithub=false; st.sugEnviada={id:id,termo:s.termo.trim(),email:String(s.email||'').trim()}; limparFicha(); st.sugRev=false; render(); scrollTop(); })
-    .catch(function(e){ st.envio='erro:'+(e&&e.message&&!/fetch/i.test(e.message)?e.message:''); render(); });
+      if(!r.ok) throw new Error(j&&j.message?j.message:'código '+r.status);
+      /* só é envio confirmado se o banco devolver o número da sugestão */
+      if(typeof j!=='number'||!(j>0)) throw new Error('o servidor não confirmou o recebimento'); return j; }); })
+    .then(function(id){ clearTimeout(tempo); st.envio=''; st.sugGithub=false; st.sugEnviada={id:id,termo:s.termo.trim(),email:String(s.email||'').trim()}; limparFicha(); st.sugRev=false; render(); scrollTop(); })
+    .catch(function(e){ clearTimeout(tempo); st.envio='erro:'+(e&&e.name==='AbortError'?'o servidor demorou a responder':e&&e.message&&!/fetch/i.test(e.message)?e.message:''); render(); });
 }
 function vSugOk(){
   var e=st.sugEnviada;
-  return '<div class="contrib" style="margin-bottom:22px" role="status"><h3>Sugestão recebida</h3><p>'+(e.id?'Sua sugestão sobre “'+esc(e.termo)+'” foi registrada com o número <b>'+esc(String(e.id))+'</b>. ':'Sua sugestão foi registrada. ')+
+  return '<div class="contrib" style="margin-bottom:22px" role="status"><h2>Sugestão recebida</h2><p>'+(e.id?'Sua sugestão sobre “'+esc(e.termo)+'” foi registrada com o número <b>'+esc(String(e.id))+'</b>. ':'Sua sugestão foi registrada. ')+
     'A Câmara Técnica vai analisá-la'+(String(e.email||'')?' e, se precisar, responde pelo e-mail que você deixou':'')+'.</p>'+
     '<div class="row"><button class="cta" data-snova="1">Fazer outra sugestão</button><button class="cta sec2" data-go="inicio">Voltar ao início</button></div></div>';
 }
@@ -1237,7 +1271,7 @@ function vSugRevisao(){
   var m=montarSugestao();
   if(BANCO){
     var enviando=st.envio==='enviando', erro=st.envio&&st.envio.indexOf('erro:')===0;
-    return '<div class="sec-h"><h3>Confira antes de enviar</h3><button class="btn-link" data-seditar="1">Voltar e editar</button></div>'+
+    return '<div class="sec-h"><h2>Confira antes de enviar</h2><button class="btn-link" data-seditar="1">Voltar e editar</button></div>'+
       '<div class="card" style="padding:14px;margin-bottom:16px"><div class="field"><div class="lbl">Título</div><p style="font-family:var(--ff-ui);font-weight:700">'+esc(m.titulo)+'</p></div>'+
       '<div class="field" style="margin-top:12px"><div class="lbl">Texto da sugestão</div><div class="prev" id="sug-texto" tabindex="0">'+previa(m.corpo)+'</div></div></div>'+
       (erro?'<div class="aviso erro" style="margin-bottom:14px" role="alert">Não consegui enviar agora'+(st.envio.length>5?' ('+esc(st.envio.slice(5))+')':'')+'. Confira a conexão e tente de novo, ou envie pelo GitHub, logo abaixo.</div>':'')+
@@ -1246,7 +1280,7 @@ function vSugRevisao(){
       (erro||st.sugGithub?blocoGithub(m):'<button class="btn-link" data-sgithub="1" style="align-self:center;padding:6px">Prefere enviar pelo GitHub?</button>')+
       limparBtn('Limpar a ficha')+'</div>';
   }
-  return '<div class="sec-h"><h3>Confira antes de enviar</h3><button class="btn-link" data-seditar="1">Voltar e editar</button></div>'+
+  return '<div class="sec-h"><h2>Confira antes de enviar</h2><button class="btn-link" data-seditar="1">Voltar e editar</button></div>'+
     '<div class="card" style="padding:14px;margin-bottom:16px"><div class="field"><div class="lbl">Título</div><p style="font-family:var(--ff-ui);font-weight:700">'+esc(m.titulo)+'</p></div>'+
     '<div class="field" style="margin-top:12px"><div class="lbl">Texto da sugestão</div><div class="prev" id="sug-texto" tabindex="0">'+previa(m.corpo)+'</div></div></div>'+
     (m.longo?'<div class="aviso" style="margin-bottom:14px">O texto é longo demais para ir pronto. Toque primeiro em <b>Copiar o texto</b> e depois cole no GitHub.</div>':'')+
@@ -1280,7 +1314,7 @@ function render(){
   document.getElementById('topbar').innerHTML=(top||SOBREPOSTAS[st.view]
       ?'<button class="tb-back" data-back="1" aria-label="Voltar">'+ico('volta')+'</button>':MARK)+
     '<div class="tb-main">'+(top?'<span class="tb-eyebrow">'+(top.t==='termo'?'Ficha do termo':top.t==='sug'?'Ficha de sugestão':'Ficha da resolução')+'</span>':'')+
-    '<span class="tb-title">'+esc(title)+'</span></div>'+tools;
+    '<h1 class="tb-title" tabindex="-1">'+esc(title)+'</h1></div>'+tools;
   var hero=(!top&&st.view==='inicio')?heroInicio():'';
   var m=document.getElementById('main');
   m.innerHTML=hero+'<div class="wrap" id="wrap">'+viewHtml()+'</div>';
@@ -1340,7 +1374,7 @@ function painel(id,html){ var el=document.getElementById(id); if(el&&el.innerHTM
 function atualizarPaineis(){ painel('sug-dup',avisoTermo()); painel('sug-checks',checksHtml()); painel('sug-atual',atualHtml()); }
 document.addEventListener('input',function(e){
   var sk=e.target.dataset&&e.target.dataset.s;
-  if(sk){ st.sug[sk]=e.target.value; salvarRascunho(); var box=e.target.closest('.fg'); if(box&&e.target.value.trim()) box.classList.remove('err');
+  if(sk){ st.sug[sk]=e.target.value; salvarRascunho(); var box=e.target.closest('.fg'); if(box&&e.target.value.trim()){ box.classList.remove('err'); e.target.removeAttribute('aria-invalid'); }
     if(e.target.tagName!=='SELECT'){ clearTimeout(sTimer); sTimer=setTimeout(atualizarPaineis,160); } return; }
   var k=e.target.dataset&&e.target.dataset.q; if(!k) return;
   st.q[k]=e.target.value; st.lim[k]=k==='busca'?30:50;
@@ -1360,12 +1394,11 @@ window.appVoltar=function(){
   if(st.view!=='inicio'){ go('inicio'); return true; }
   return false;
 };
-window.addEventListener('hashchange',function(){
-  if(st.skipHash){ st.skipHash=false; return; }
-  var h=location.hash.slice(1); if(h==='painel') h='inicio'; if(h==='sugestoes') h='sugerir';
-  if(VIEWS[h]&&(h!==st.view||st.stack.length)){ st.view=h; st.stack=[]; render(); anim(); scrollTop(); }
-});
-var h0=location.hash.slice(1); if(h0==='painel') h0='inicio'; if(h0==='sugestoes') h0='sugerir'; if(VIEWS[h0]) st.view=h0;
+window.addEventListener('popstate',sincronizar);
+window.addEventListener('hashchange',sincronizar);
+var h0=hashView(); if(h0) st.view=h0;
+(function(){ var hs=history.state; if(hs&&Array.isArray(hs.stack)) st.stack=hs.stack.filter(function(x){ return x&&(x.t==='termo'||x.t==='res')&&typeof x.k==='string'; }).map(function(x){return {t:x.t,k:x.k,y:x.y||0};}); })();
+marcar(false);
 render(); anim();
 })();
 </script>

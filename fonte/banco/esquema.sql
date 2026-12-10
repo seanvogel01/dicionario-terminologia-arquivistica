@@ -133,7 +133,7 @@ create table if not exists sugestoes (
   github        integer,                                                             -- número no GitHub, se veio de lá
   -- preenchidos pela Câmara Técnica
   situacao      text not null default 'Em análise'
-                check (situacao in ('Em análise', 'Incorporada', 'Não acolhida', 'Duplicada')),
+                check (situacao in ('Em análise', 'Incorporada', 'Não acolhida', 'Duplicada', 'Encerrada')),
   decisao       text not null default '',       -- justificativa da decisão
   decidida_em   date,
   verbete       text not null default '',       -- verbete a que se refere a decisão
@@ -141,6 +141,16 @@ create table if not exists sugestoes (
   oculta        boolean not null default false  -- spam ou conteúdo impróprio
 );
 create unique index if not exists sugestoes_github on sugestoes (github) where github is not null;
+-- "Encerrada": sugestão antiga do GitHub fechada sem motivo registrado
+alter table sugestoes drop constraint if exists sugestoes_situacao_check;
+alter table sugestoes add constraint sugestoes_situacao_check
+  check (situacao in ('Em análise', 'Incorporada', 'Não acolhida', 'Duplicada', 'Encerrada'));
+-- marca de quem enviou, para o freio por pessoa: é um resumo cifrado do endereço de internet, não o endereço
+alter table sugestoes add column if not exists remetente text not null default '';
+create index if not exists sugestoes_remetente on sugestoes (remetente, criada_em);
+-- sal do resumo cifrado (só o banco lê; criado uma vez)
+create table if not exists sal (valor text not null);
+insert into sal (valor) select md5(random()::text || clock_timestamp()::text) where not exists (select 1 from sal);
 
 -- a data da decisão é preenchida sozinha quando a situação deixa de ser "Em análise"
 create or replace function marcar_decisao() returns trigger language plpgsql as $$
@@ -156,24 +166,39 @@ create trigger sugestoes_decisao before insert or update of situacao on sugestoe
 -- envio de sugestão pelo site: valida, descarta robôs e devolve o número da sugestão
 create or replace function enviar_sugestao(
   tipo text, termo text, dados jsonb default '{}', nome text default '', instituicao text default '',
-  email text default '', mostrar_nome boolean default true, confirmacao text default ''
+  email text default '', mostrar_nome boolean default false, confirmacao text default ''
 ) returns bigint
 language plpgsql security definer set search_path = public as $$
-declare novo bigint;
+declare novo bigint; cab jsonb; ip text; quem text := '';
 begin
-  -- campo-armadilha: invisível para as pessoas; se vier preenchido, é robô (finge que deu certo)
+  -- campo-armadilha: invisível para as pessoas; se vier preenchido, é robô (o app avisa que não foi enviado)
   if coalesce(confirmacao, '') <> '' then return 0; end if;
   if tipo not in ('novo', 'alterar', 'arvore', 'correcao') then raise exception 'tipo de sugestão inválido'; end if;
   if char_length(btrim(coalesce(termo, ''))) = 0 then raise exception 'falta o termo'; end if;
+  if char_length(btrim(termo)) > 200 then raise exception 'o termo passa de 200 caracteres'; end if;
   if jsonb_typeof(coalesce(dados, '{}')) <> 'object' then raise exception 'dados inválidos'; end if;
+  if octet_length(coalesce(dados, '{}')::text) > 20000 then raise exception 'a sugestão é longa demais'; end if;
+  if char_length(coalesce(nome, '')) > 200 or char_length(coalesce(instituicao, '')) > 200 or char_length(coalesce(email, '')) > 200
+    then raise exception 'nome, instituição ou e-mail longo demais'; end if;
   if coalesce(email, '') <> '' and email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'e-mail inválido'; end if;
-  -- freio contra envio em massa
-  if (select count(*) from sugestoes s where s.criada_em > now() - interval '10 minutes') >= 30 then
+  -- um envio por vez, para a contagem abaixo não ser furada por envios simultâneos
+  perform pg_advisory_xact_lock(hashtext('enviar_sugestao'));
+  -- freio por pessoa: no máximo 5 sugestões a cada 10 minutos do mesmo endereço de internet
+  begin cab := nullif(current_setting('request.headers', true), '')::jsonb; exception when others then cab := null; end;
+  ip := btrim(split_part(coalesce(cab->>'cf-connecting-ip', cab->>'x-forwarded-for', cab->>'x-real-ip', ''), ',', 1));
+  if ip <> '' then
+    quem := md5(ip || (select valor from sal limit 1));
+    if (select count(*) from sugestoes s where s.remetente = quem and s.criada_em > now() - interval '10 minutes') >= 5 then
+      raise exception 'muitas sugestões em pouco tempo; tente de novo daqui a alguns minutos';
+    end if;
+  end if;
+  -- freio geral contra envio em massa
+  if (select count(*) from sugestoes s where s.criada_em > now() - interval '10 minutes') >= 100 then
     raise exception 'muitas sugestões em pouco tempo; tente de novo daqui a alguns minutos';
   end if;
-  insert into sugestoes (tipo, termo, dados, nome, instituicao, email, mostrar_nome)
+  insert into sugestoes (tipo, termo, dados, nome, instituicao, email, mostrar_nome, remetente)
   values (tipo, btrim(termo), coalesce(dados, '{}') - 'nome' - 'inst' - 'email',
-          btrim(coalesce(nome, '')), btrim(coalesce(instituicao, '')), btrim(coalesce(email, '')), coalesce(mostrar_nome, true))
+          btrim(coalesce(nome, '')), btrim(coalesce(instituicao, '')), btrim(coalesce(email, '')), coalesce(mostrar_nome, false), quem)
   returning id into novo;
   return novo;
 end $$;
@@ -197,6 +222,10 @@ language plpgsql set search_path = public as $$
 declare mudancas integer;
 begin
   if not exists (select 1 from versoes where app = p_versao) then raise exception 'versão % não registrada', p_versao; end if;
+  -- carga vazia apagaria o que está publicado
+  if not exists (select 1 from carga_verbetes) or not exists (select 1 from carga_nos_arvore) then
+    raise exception 'carga vazia: rode atualizar_banco.py para preencher as tabelas carga_* antes';
+  end if;
   -- histórico: só quando já havia verbetes (a primeira carga é o ponto de partida)
   if exists (select 1 from verbetes) then
     insert into historico_verbetes (verbete, campo, antes, depois, versao)
@@ -243,6 +272,7 @@ alter table ocorrencias enable row level security;
 alter table versoes enable row level security;
 alter table historico_verbetes enable row level security;
 alter table sugestoes enable row level security;
+alter table sal enable row level security;
 alter table carga_ramos enable row level security;
 alter table carga_nos_arvore enable row level security;
 alter table carga_verbetes enable row level security;
@@ -258,6 +288,11 @@ begin
     if exists (select 1 from pg_roles where rolname = papel) then
       execute format('revoke all on all tables in schema public from %I', papel);
       execute format('revoke all on all functions in schema public from %I', papel);
+      execute format('revoke all on all sequences in schema public from %I', papel);
+      -- o que for criado depois (pelo painel, por exemplo) também nasce fechado para o público
+      execute format('alter default privileges for role postgres in schema public revoke all on tables from %I', papel);
+      execute format('alter default privileges for role postgres in schema public revoke all on functions from %I', papel);
+      execute format('alter default privileges for role postgres in schema public revoke all on sequences from %I', papel);
       execute format('grant select on ramos, nos_arvore, verbetes, remissivas, resolucoes, termos_diagnostico, ocorrencias to %I', papel);
       execute format('grant execute on function enviar_sugestao(text, text, jsonb, text, text, text, boolean, text) to %I', papel);
     end if;
@@ -265,6 +300,7 @@ begin
 end $$;
 revoke all on function enviar_sugestao(text, text, jsonb, text, text, text, boolean, text) from public;
 revoke all on function aplicar_carga(text) from public;
+alter default privileges for role postgres in schema public revoke execute on functions from public;
 
 -- leitura pública só do que o app já publica (sugestões, versões e histórico não têm política: ninguém de fora os lê)
 do $$

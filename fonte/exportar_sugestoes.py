@@ -114,11 +114,14 @@ def main():
     if not a.todas:
         linhas = [l for l in linhas if l['Situação'] == 'Incorporada']
     linhas.sort(key=lambda l: l['Nº'] or 0)
+    # o texto das sugestões vem de fora: um conteúdo que comece por = + - @ seria lido pelo Excel como fórmula
+    def sem_formula(v):
+        return "'" + v if isinstance(v, str) and v[:1] in ('=', '+', '-', '@', '\t', '\r') else v
     # utf-8 com BOM e ponto e vírgula: abre direto no Excel em português
     with open(a.saida, 'w', encoding='utf-8-sig', newline='') as f:
         w = csv.DictWriter(f, fieldnames=COLUNAS, delimiter=';')
         w.writeheader()
-        w.writerows(linhas)
+        w.writerows([{k: sem_formula(v) for k, v in l.items()} for l in linhas])
     print('%d sugestões lidas, %d gravadas em %s' % (len(itens), len(linhas), a.saida))
 
 

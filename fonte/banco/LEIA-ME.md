@@ -42,7 +42,8 @@ pode ser colado no editor de SQL do painel do Supabase (SQL Editor › Run).
 
 No painel do Supabase, em **Table Editor › sugestoes**, cada sugestão é uma linha. Para decidir, preencha:
 
-- **situacao**: Em análise, Incorporada, Não acolhida ou Duplicada. A data da decisão é preenchida sozinha.
+- **situacao**: Em análise, Incorporada, Não acolhida ou Duplicada (Encerrada fica para as sugestões antigas do
+  GitHub fechadas sem motivo). A data da decisão é preenchida sozinha.
 - **decisao**: a justificativa.
 - **verbete**: o verbete a que a decisão se refere.
 - **versao**: a versão do app em que a sugestão entrou, quando incorporada.
@@ -59,7 +60,8 @@ e-mail de quem sugeriu: não publique.
 Com a chave pública, que está no site:
 
 - ler o dicionário, a árvore e o diagnóstico, que já são publicados no app;
-- enviar sugestões pela função `enviar_sugestao`, que confere os campos, descarta robôs e limita envios em massa.
+- enviar sugestões pela função `enviar_sugestao`, que confere os campos e o tamanho de cada um, descarta robôs e
+  limita os envios: no máximo 5 a cada 10 minutos de um mesmo endereço de internet e 100 no total no mesmo intervalo.
 
 Não pode ler as sugestões, as versões nem o histórico, e não pode alterar nem apagar nada. Essas regras estão em `esquema.sql`, na parte
 "permissões".
@@ -94,3 +96,6 @@ banco são ignoradas.
 
 Nome, instituição e e-mail de quem sugere são usados somente na análise das sugestões (Lei nº 13.709/2018,
 Lei Geral de Proteção de Dados Pessoais). O aviso ao público está na tela Sobre do app.
+
+O endereço de internet de quem envia não é guardado. A coluna **remetente** traz só um resumo cifrado dele,
+que serve para o limite de envios e não permite recuperar o endereço.

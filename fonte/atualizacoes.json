@@ -1,5 +1,20 @@
 [
   {
+    "data": "2026-12-10",
+    "versao": "0.6.14",
+    "titulo": "Revisão de segurança, acessibilidade e robustez",
+    "itens": [
+      "O botão Voltar do navegador fecha a ficha aberta e volta à tela anterior.",
+      "Leitores de tela: cada tela tem título principal, e o foco vai para ele ao trocar de tela ou abrir uma ficha; os erros do formulário de sugestão são anunciados.",
+      "Contraste do coral no tema escuro e tamanho dos links de termos relacionados ajustados.",
+      "A sugestão só aparece como recebida quando o banco confirma o número; sem resposta em 20 segundos, o app avisa.",
+      "Uso sem internet: uma página de erro não toma mais o lugar do app guardado no aparelho.",
+      "Banco: limite de envios por pessoa, tamanho máximo dos campos e tabelas novas fechadas ao público por padrão.",
+      "Geração dos dados: erros de digitação nos ajustes e mudanças de colunas nas planilhas interrompem a geração com aviso."
+    ],
+    "sugestoes": []
+  },
+  {
     "data": "2026-12-07",
     "versao": "0.6.13",
     "titulo": "Definições que começam pelo termo superior",

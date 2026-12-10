@@ -18,7 +18,18 @@ def s(v):
 def num(v):
     if v is None or v == '': return None
     try: return float(v)
-    except: return None
+    except (TypeError, ValueError): return None
+
+# As colunas são lidas pela posição. Antes de ler, confere que o cabeçalho de cada aba é o esperado:
+# se alguém inserir, apagar ou trocar uma coluna, a extração para em vez de deslocar os campos sem aviso.
+def _sem_acento(t):
+    return unicodedata.normalize('NFD', str(t or '')).encode('ascii', 'ignore').decode().lower()
+def confere_cab(aba, cab, esperado):
+    erros = ['coluna %d: esperava "%s", veio "%s"' % (i + 1, e, cab[i] if i < len(cab) else '')
+             for i, e in enumerate(esperado) if e not in _sem_acento(cab[i] if i < len(cab) else '')]
+    if erros:
+        sys.exit('A aba "%s" não tem as colunas esperadas; confira se alguma coluna foi incluída, retirada ou trocada:\n  ' % aba
+                 + '\n  '.join(erros))
 
 out = {}
 
@@ -29,6 +40,7 @@ NOVA = 'Propostas de definição' in wb1.sheetnames
 p1 = wb1['Propostas de definição' if NOVA else 'Plan1']
 out['planilha_limpa'] = NOVA          # na planilha nova, a coluna Nota de escopo traz só a nota final e a árvore já está na numeração atual
 hdr = [s(c) for c in next(p1.iter_rows(min_row=1, max_row=1, values_only=True))]
+confere_cab(p1.title, hdr, ['termo', 'propost', 'defini', 'fonte', 'classifica', 'outras', 'escopo', 'gramat', 'linguas', 'anal'])
 keys = ['termo','proposta','definicoes','fonte','classificacao','outras','escopo','gramatica','linguas','analise']
 verbetes = []
 for row in p1.iter_rows(min_row=2, values_only=True):
@@ -58,6 +70,7 @@ def aba_da_arvore(wb):
         return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
     return wb[max(cand, key=versao)]
 tw = aba_da_arvore(wb1)
+confere_cab(tw.title, [s(tw.cell(4, j).value) for j in range(1, 5)], ['codigo', 'termo', 'ramo', 'classifica'])
 tree = []
 for i in range(5, tw.max_row + 1):
     code = repair(tw.cell(i, 1))
@@ -79,6 +92,8 @@ out['arvore'] = tree
 wb2 = openpyxl.load_workbook(F2, data_only=True)
 
 rs = wb2['Resoluções']
+confere_cab('Resoluções', [s(c) for c in next(rs.iter_rows(max_row=1, values_only=True))],
+            ['ordem', 'numero', 'ementa', 'status', 'anexo', 'terminologia', 'terminologia', 'ocorr', 'onde', 'obs'])
 resolucoes = []
 for row in rs.iter_rows(min_row=2, values_only=True):
     if not s(row[1]): continue
@@ -96,6 +111,8 @@ out['resolucoes'] = resolucoes
 
 comp_ws = wb2['Compilação']
 ch = [s(c) for c in next(comp_ws.iter_rows(min_row=1, max_row=1, values_only=True))]
+confere_cab('Compilação', ch, ['id', 'termo', 'como consta', 'defini', 'res', 'documento', 'local', 'tipo', 'ramo', 'superordenado', 'anel',
+                               'repete', 'artigo', 'periodo', 'exemplo', 'negativa', 'extens', 'confer', 'situa', 'outras', 'fonte', 'rela', 'obs'])
 ck = ['id','termo','como_consta','definicao','res','fonte_doc','local','tipo','ramo','superordenado','anel',
       'i_repete','i_artigo','i_periodos','i_exemplos','i_negativa','extensao','conferencia','situacao',
       'outras','fonte_citada','relacao','obs']
@@ -116,6 +133,8 @@ for row in comp_ws.iter_rows(min_row=2, values_only=True):
 out['compilacao'] = comp
 
 dg = wb2['Diagnóstico por termo']
+confere_cab('Diagnóstico por termo', [s(c) for c in next(dg.iter_rows(max_row=1, values_only=True))],
+            ['termo', 'ramo', 'anel', 'ocorr', 'resolu', 'resolu', 'converg', 'reda', 'dibrate', 'sele', 'arvore', 'indicador', 'encaminhamento', 'obs'])
 dk = ['termo','ramo','anel','ocorrencias','n_res','resolucoes','convergencia','redacoes','dibrate','selecao',
       'codigo_arvore','ind_formal','encaminhamento','obs']
 diag = []
@@ -134,6 +153,8 @@ out['diagnostico'] = diag
 out['diagnostico_atual'] = bool(re.search(r'\d', s(dg.cell(1, 11).value)))
 
 dx = wb2['Dicionário x Conarq']
+confere_cab('Dicionário x Conarq', [s(c) for c in next(dx.iter_rows(max_row=1, values_only=True))],
+            ['arvore', 'termo', 'situa', 'defini', 'ocorr', 'resolu', 'converg'])
 cruz = []
 for row in dx.iter_rows(min_row=2, values_only=True):
     if not s(row[1]): continue
@@ -151,7 +172,7 @@ for i in range(1, sin.max_row+1):
 out['sintese_raw'] = sintese
 
 D = os.path.dirname(os.path.abspath(__file__)) + '/'
-with open(D+'dados.json','w') as f: json.dump(out, f, ensure_ascii=False)
+with open(D+'dados.json','w', encoding='utf-8') as f: json.dump(out, f, ensure_ascii=False)
 for k,v in out.items():
     if isinstance(v, list): print(k, len(v))
 print('codes sample:', [t['codigo'] for t in tree[:12]])
